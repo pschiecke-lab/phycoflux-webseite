@@ -1,0 +1,380 @@
+---
+import { getCollection } from 'astro:content';
+import BeitragZeile from '../components/BeitragZeile.astro';
+import Foto from '../components/Foto.astro';
+import HeroGrafik from '../components/HeroGrafik.astro';
+import Basis from '../layouts/Basis.astro';
+import { pfad } from '../lib/pfad';
+import { SEITE } from '../site.config';
+
+const beitraege = (await getCollection('blog', ({ data }) => import.meta.env.DEV || !data.entwurf))
+	.sort((a, b) => b.data.datum.valueOf() - a.data.datum.valueOf() || a.id.localeCompare(b.id))
+	.slice(0, 3);
+
+const arbeitsfelder = [
+	{
+		titel: 'Mikrofluidik',
+		text: 'Kultivierung in Chips, in denen einzelne Zellen über lange Zeit beobachtbar bleiben.',
+	},
+	{
+		titel: 'Licht und Medienfluss',
+		text: 'Beleuchtung und Versorgung mit Nährmedium, genau und reproduzierbar einstellbar.',
+	},
+	{
+		titel: 'Mikroskopie',
+		text: 'Automatisierte Zeitrafferaufnahmen am Forschungsmikroskop.',
+	},
+	{
+		titel: 'Bildanalyse',
+		text: 'KI-gestützte Software, die Zellen erkennt und ihr Wachstum einzeln auswertet.',
+	},
+];
+---
+
+<Basis>
+	<!-- Seitenkopf -->
+	<section class="hero">
+		<div class="rahmen hero-innen">
+			<div class="hero-text">
+				<p class="etikett">Forschungsvorhaben</p>
+				<h1>Wachstum von Mikroalgen messen. <span class="leicht">Zelle für Zelle.</span></h1>
+				<p class="vorspann">
+					Phycoflux arbeitet an einer mikrofluidischen Kultivierungsplattform für <em>Chlorella vulgaris</em>, in der sich
+					das Wachstum einzelner Zellen unter genau eingestellten Bedingungen automatisiert auswerten lässt.
+				</p>
+				<div class="knopfreihe">
+					<a class="knopf" href={pfad('/vorhaben/')}>Zum Vorhaben <span class="pfeil" aria-hidden="true">→</span></a>
+					<a class="knopf knopf--zweit" href={pfad('/kontakt/')}>Kontakt</a>
+				</div>
+			</div>
+			<HeroGrafik />
+		</div>
+	</section>
+
+	<!-- Vorhaben -->
+	<section class="abschnitt abschnitt--linie">
+		<div class="rahmen">
+			<div class="vorhaben">
+				<div>
+					<p class="etikett">Das Vorhaben</p>
+					<p class="vorhaben-titel">
+						<strong>Automatisierte Wachstumsanalyse auf Einzelzellebene</strong> in einer mikrofluidischen Kultivierungsplattform
+						für <em>Chlorella vulgaris</em> mit präziser Licht- und Pumpensteuerung.
+					</p>
+				</div>
+				<div class="vorhaben-text">
+					<p>
+						Eine Wachstumskurve aus dem Kolben ist ein Mittelwert über Millionen von Zellen. Ob alle gleich wachsen oder
+						einige davonziehen, während andere stehen bleiben, zeigt sie nicht.
+					</p>
+					<p>
+						Im Vorhaben untersuchen wir, wie sich das Wachstum dort messen lässt, wo es stattfindet: in der einzelnen Zelle,
+						unter dem Mikroskop, bei definierten Licht- und Nährstoffbedingungen.
+					</p>
+					<a class="weiter" href={pfad('/vorhaben/')}>Mehr zum Vorhaben <span class="pfeil" aria-hidden="true">→</span></a>
+				</div>
+			</div>
+			<div class="vorhaben-foto"><Foto id="aufbau-gesamt" /></div>
+		</div>
+	</section>
+
+	<!-- Arbeitsfelder -->
+	<section class="abschnitt">
+		<div class="rahmen">
+			<div class="abschnittskopf">
+				<div>
+					<p class="etikett">Ansatz</p>
+					<h2>Vier Arbeitsfelder</h2>
+				</div>
+				<a class="weiter" href={pfad('/vorhaben/#ansatz')}>Zum Ansatz <span class="pfeil" aria-hidden="true">→</span></a>
+			</div>
+			<ol class="felder">
+				{
+					arbeitsfelder.map((feld, i) => (
+						<li>
+							<span class="feld-nummer" aria-hidden="true">
+								{String(i + 1).padStart(2, '0')}
+							</span>
+							<h3>{feld.titel}</h3>
+							<p>{feld.text}</p>
+						</li>
+					))
+				}
+			</ol>
+		</div>
+	</section>
+
+	<!-- Perspektive -->
+	<section class="abschnitt dunkel">
+		<div class="rahmen perspektive">
+			<div>
+				<p class="etikett">Perspektive</p>
+				<h2>Automatisierung <span class="leicht">im Labor</span></h2>
+			</div>
+			<p class="perspektive-text">
+				Über das aktuelle Vorhaben hinaus beschäftigt uns die Automatisierung von Laborabläufen: Versuche, die von der
+				Kultivierung bis zur Auswertung selbstständig und reproduzierbar ablaufen.
+			</p>
+		</div>
+	</section>
+
+	<!-- Blog -->
+	{
+		beitraege.length > 0 && (
+			<section class="abschnitt">
+				<div class="rahmen">
+					<div class="abschnittskopf">
+						<div>
+							<p class="etikett">Blog</p>
+							<h2>Aktuelles aus dem Vorhaben</h2>
+						</div>
+						<a class="weiter" href={pfad('/blog/')}>
+							Alle Beiträge <span class="pfeil" aria-hidden="true">→</span>
+						</a>
+					</div>
+					<div class="beitragsliste">
+						{beitraege.map((beitrag) => (
+							<BeitragZeile beitrag={beitrag} />
+						))}
+					</div>
+				</div>
+			</section>
+		)
+	}
+
+	<!-- Über uns und Kontakt -->
+	<section class="abschnitt abschnitt--linie">
+		<div class="rahmen schluss">
+			<div class="schluss-teil">
+				<p class="etikett">Über uns</p>
+				<p>
+					Phycoflux sind Philipp und Timo aus Hannover, beide mit einem Master in Pflanzenbiotechnologie. Geräte und Software
+					für das Vorhaben entwickeln wir selbst.
+				</p>
+				<a class="weiter" href={pfad('/ueber-uns/')}>Mehr über uns <span class="pfeil" aria-hidden="true">→</span></a>
+			</div>
+			<div class="schluss-teil">
+				<p class="etikett">Kontakt</p>
+				<p>Fragen zum Vorhaben oder Interesse an einem Austausch beantworten wir gern per E-Mail.</p>
+				<a class="weiter" href={`mailto:${SEITE.email}`}>{SEITE.email}</a>
+			</div>
+		</div>
+	</section>
+</Basis>
+
+<style>
+	/* ---------- Seitenkopf ---------- */
+	.hero {
+		position: relative;
+		overflow: hidden;
+		padding-block: clamp(3rem, 7vw, 6rem) clamp(3rem, 7vw, 5.5rem);
+	}
+
+	/* Feines Raster wie auf Millimeterpapier, läuft nach unten aus. */
+	.hero::before {
+		content: '';
+		position: absolute;
+		inset: 0;
+		background-image:
+			linear-gradient(var(--linie) 1px, transparent 1px), linear-gradient(90deg, var(--linie) 1px, transparent 1px);
+		background-size: 36px 36px;
+		background-position: center top;
+		mask-image: radial-gradient(ellipse 75% 85% at 70% 35%, #000 10%, transparent 75%);
+		-webkit-mask-image: radial-gradient(ellipse 75% 85% at 70% 35%, #000 10%, transparent 75%);
+		opacity: 0.8;
+		pointer-events: none;
+	}
+
+	.hero-innen {
+		position: relative;
+		display: grid;
+		grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+		gap: clamp(2rem, 4vw, 3.5rem);
+		align-items: center;
+	}
+
+	.hero-text h1 {
+		max-width: 15ch;
+		font-size: clamp(2.3rem, 5vw, 3.75rem);
+		line-height: 1.04;
+	}
+
+	.hero-text h1 .leicht {
+		display: block;
+	}
+
+	.hero-text .vorspann {
+		margin-block: 1.75rem 2.25rem;
+	}
+
+	/* ---------- Vorhaben ---------- */
+	.vorhaben {
+		display: grid;
+		grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+		gap: 2rem clamp(2rem, 6vw, 5rem);
+		align-items: start;
+	}
+
+	.vorhaben-titel {
+		font-size: clamp(1.5rem, 3vw, 2.25rem);
+		font-weight: 300;
+		line-height: 1.2;
+		letter-spacing: -0.02em;
+		text-wrap: balance;
+	}
+
+	.vorhaben-titel strong {
+		font-weight: 600;
+	}
+
+	.vorhaben-text {
+		display: grid;
+		gap: 1.1rem;
+		justify-items: start;
+		padding-top: 2.35rem;
+		color: var(--tinte-2);
+	}
+
+	.vorhaben-text .weiter {
+		margin-top: 0.5rem;
+		color: var(--tinte);
+	}
+
+	.vorhaben-foto {
+		margin-top: clamp(2.5rem, 6vw, 4.5rem);
+	}
+
+	/* ---------- Arbeitsfelder ---------- */
+	.felder {
+		display: grid;
+		grid-template-columns: repeat(4, 1fr);
+		margin: 0;
+		padding: 0;
+		list-style: none;
+		border-top: 1.5px solid var(--tinte);
+	}
+
+	.felder li {
+		display: flex;
+		flex-direction: column;
+		gap: 0.7rem;
+		padding: 1.5rem 1.5rem 0.5rem 0;
+	}
+
+	.felder li + li {
+		padding-left: 1.5rem;
+		border-left: 1px solid var(--linie);
+	}
+
+	.feld-nummer {
+		font-family: var(--schrift-mono);
+		font-size: 0.75rem;
+		font-weight: 500;
+		letter-spacing: 0.09em;
+		color: var(--akzent-text);
+	}
+
+	.felder h3 {
+		font-size: 1.35rem;
+	}
+
+	.felder p {
+		font-size: 0.975rem;
+		line-height: 1.5;
+		color: var(--tinte-2);
+	}
+
+	/* ---------- Perspektive ---------- */
+	.perspektive {
+		display: grid;
+		grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
+		gap: 1.5rem clamp(2rem, 6vw, 5rem);
+		align-items: end;
+	}
+
+	.perspektive h2 {
+		font-size: clamp(1.9rem, 4vw, 2.9rem);
+		line-height: 1.05;
+	}
+
+	.perspektive-text {
+		font-size: clamp(1.05rem, 1.5vw, 1.2rem);
+		font-weight: 300;
+		line-height: 1.55;
+		color: var(--tinte-2);
+	}
+
+	/* ---------- Blog ---------- */
+	.beitragsliste {
+		border-bottom: 1px solid var(--linie);
+	}
+
+	/* ---------- Über uns und Kontakt ---------- */
+	.schluss {
+		display: grid;
+		grid-template-columns: 1fr 1fr;
+		gap: 2.5rem clamp(2rem, 6vw, 5rem);
+	}
+
+	.schluss-teil {
+		display: grid;
+		gap: 1.1rem;
+		justify-items: start;
+		align-content: start;
+	}
+
+	.schluss-teil .etikett {
+		margin-bottom: 0;
+	}
+
+	.schluss-teil > p:not(.etikett) {
+		max-width: 30rem;
+		font-size: 1.15rem;
+		line-height: 1.5;
+	}
+
+	/* ---------- Schmale Bildschirme ---------- */
+	@media (max-width: 62rem) {
+		.hero-innen,
+		.vorhaben,
+		.perspektive {
+			grid-template-columns: 1fr;
+		}
+
+		.vorhaben-text {
+			padding-top: 0;
+		}
+
+		.felder {
+			grid-template-columns: 1fr 1fr;
+		}
+
+		.felder li:nth-child(3) {
+			padding-left: 0;
+			border-left: 0;
+		}
+
+		.felder li:nth-child(n + 3) {
+			border-top: 1px solid var(--linie);
+			margin-top: 1.5rem;
+		}
+	}
+
+	@media (max-width: 40rem) {
+		.felder,
+		.schluss {
+			grid-template-columns: 1fr;
+		}
+
+		.felder li,
+		.felder li + li {
+			padding: 1.5rem 0 0.5rem;
+			border-left: 0;
+		}
+
+		.felder li + li {
+			border-top: 1px solid var(--linie);
+			margin-top: 1.25rem;
+		}
+	}
+</style>

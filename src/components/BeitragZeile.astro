@@ -1,0 +1,127 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import { formatDatum, pfad } from '../lib/pfad';
+
+interface Props {
+	beitrag: CollectionEntry<'blog'>;
+	/** Überschriftenebene: 2 in der Blog-Übersicht, 3 auf der Startseite. */
+	ebene?: 2 | 3;
+}
+
+const { beitrag, ebene = 3 } = Astro.props;
+const { titel, beschreibung, datum, themen, entwurf } = beitrag.data;
+const Ueberschrift = `h${ebene}` as 'h2' | 'h3';
+---
+
+<article class="beitrag">
+	<p class="beitrag-datum">
+		<time datetime={datum.toISOString().slice(0, 10)}>{formatDatum(datum)}</time>
+		{entwurf && <span class="entwurf">Entwurf</span>}
+	</p>
+	<div>
+		<Ueberschrift>
+			<a href={pfad(`/blog/${beitrag.id}/`)}>{titel}</a>
+		</Ueberschrift>
+		<p class="beitrag-text">{beschreibung}</p>
+		{
+			themen.length > 0 && (
+				<ul class="themen" aria-label="Themen">
+					{themen.map((thema) => (
+						<li>{thema}</li>
+					))}
+				</ul>
+			)
+		}
+	</div>
+</article>
+
+<style>
+	.beitrag {
+		display: grid;
+		grid-template-columns: 11rem 1fr;
+		gap: 0.5rem 2rem;
+		padding-block: 1.75rem;
+		border-top: 1px solid var(--linie);
+	}
+
+	.beitrag-datum {
+		display: flex;
+		flex-direction: column;
+		align-items: flex-start;
+		gap: 0.5rem;
+		padding-top: 0.35rem;
+		font-family: var(--schrift-mono);
+		font-size: 0.78rem;
+		letter-spacing: 0.04em;
+		color: var(--tinte-2);
+	}
+
+	.entwurf {
+		padding: 0.15em 0.6em;
+		border-radius: 999px;
+		background: var(--fluss);
+		color: var(--tiefsee);
+		text-transform: uppercase;
+		letter-spacing: 0.08em;
+		font-size: 0.68rem;
+	}
+
+	h2,
+	h3 {
+		font-size: clamp(1.3rem, 2.4vw, 1.7rem);
+		line-height: 1.15;
+		max-width: 28ch;
+	}
+
+	h2 a,
+	h3 a {
+		text-decoration: none;
+		background-image: linear-gradient(var(--akzent), var(--akzent));
+		background-size: 0 2px;
+		background-position: 0 100%;
+		background-repeat: no-repeat;
+		transition: background-size 0.25s ease;
+	}
+
+	h2 a:hover,
+	h3 a:hover {
+		background-size: 100% 2px;
+	}
+
+	.beitrag-text {
+		margin-top: 0.6rem;
+		max-width: 42rem;
+		color: var(--tinte-2);
+	}
+
+	.themen {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 0.4rem;
+		margin: 0.9rem 0 0;
+		padding: 0;
+		list-style: none;
+	}
+
+	.themen li {
+		padding: 0.2em 0.7em;
+		border: 1px solid var(--linie-stark);
+		border-radius: 999px;
+		font-family: var(--schrift-mono);
+		font-size: 0.7rem;
+		letter-spacing: 0.05em;
+		color: var(--tinte-2);
+	}
+
+	@media (max-width: 40rem) {
+		.beitrag {
+			grid-template-columns: 1fr;
+		}
+
+		.beitrag-datum {
+			flex-direction: row;
+			align-items: center;
+			padding-top: 0;
+		}
+	}
+</style>

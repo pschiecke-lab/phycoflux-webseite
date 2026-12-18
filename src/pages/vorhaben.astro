@@ -1,0 +1,225 @@
+---
+import Ablauf from '../components/Ablauf.astro';
+import Foto from '../components/Foto.astro';
+import Basis from '../layouts/Basis.astro';
+import { pfad } from '../lib/pfad';
+
+const arbeitsfelder: { titel: string; text: string; einblick?: { titel: string; ziel: string } }[] = [
+	{
+		titel: 'Mikrofluidik',
+		text: 'Die Zellen werden in Mikrofluidik-Chips kultiviert, die wir selbst entwickeln und fertigen. Ziel ist eine Geometrie, in der einzelne Zellen über viele Teilungen hinweg an ihrem Platz bleiben und sich scharf abbilden lassen.',
+	},
+	{
+		titel: 'Licht- und Pumpensteuerung',
+		text: 'Licht ist für Algen die wichtigste Stellgröße. Wir entwickeln eine Beleuchtung, deren Intensität und Farbzusammensetzung sich genau und flimmerfrei einstellen lassen, und eine Pumpensteuerung für einen definierten Medienfluss.',
+		einblick: { titel: 'Einblick: Licht ohne Flimmern', ziel: '/blog/licht-ohne-flimmern/' },
+	},
+	{
+		titel: 'Mikroskopie',
+		text: 'Die Aufnahmen entstehen an motorisierten Forschungsmikroskopen. Beleuchtung, Medienfluss und Bildaufnahme werden aufeinander abgestimmt, damit Versuche über längere Zeit ohne Eingriff laufen können.',
+	},
+	{
+		titel: 'Bildanalyse',
+		text: 'Eine KI-gestützte Software erkennt die Zellen in den Bildserien und leitet für jede einzelne ab, wie sie wächst und wann sie sich teilt.',
+	},
+];
+---
+
+<Basis
+	titel="Das Vorhaben"
+	beschreibung="Automatisierte Wachstumsanalyse auf Einzelzellebene: Worum es im Forschungsvorhaben von Phycoflux geht und wie wir vorgehen."
+>
+	<header class="seitenkopf">
+		<div class="rahmen">
+			<p class="etikett">Forschungsvorhaben</p>
+			<h1>Wachstum messen, wo es stattfindet: <span class="leicht">in der einzelnen Zelle</span></h1>
+			<p class="vorspann">
+				Automatisierte Wachstumsanalyse auf Einzelzellebene in einer mikrofluidischen Kultivierungsplattform für
+				<em>Chlorella vulgaris</em> mit präziser Licht- und Pumpensteuerung.
+			</p>
+		</div>
+	</header>
+
+	<section class="abschnitt abschnitt--eng">
+		<div class="rahmen zweispaltig">
+			<div class="mit-foto">
+				<h2>Worum es geht</h2>
+				<Foto id="chip-nahaufnahme" sizes="(min-width: 56rem) 26rem, 100vw" />
+			</div>
+			<div class="prosa">
+				<p>
+					Mikroalgen wie <em>Chlorella vulgaris</em> werden meist im Kolben oder im Reaktor kultiviert. Wie gut sie wachsen,
+					liest man an der Trübung der Kultur ab – einem Mittelwert über Millionen von Zellen.
+				</p>
+				<p>
+					Wir verfolgen einen anderen Ansatz. Die Algen wachsen in einem Mikrofluidik-Chip direkt unter dem Mikroskop. Licht
+					und Nährmedium sind genau eingestellt, eine Kamera nimmt über Stunden und Tage Bilder auf, und eine Software
+					wertet aus, wie jede einzelne Zelle wächst.
+				</p>
+				<p>Die dafür nötige Technik und Software entwickeln wir im Rahmen des Vorhabens selbst.</p>
+			</div>
+		</div>
+	</section>
+
+	<section class="abschnitt abschnitt--eng">
+		<div class="rahmen zweispaltig">
+			<div class="mit-foto">
+				<h2>Warum einzelne Zellen?</h2>
+				<Foto id="zellen-im-chip" sizes="(min-width: 56rem) 26rem, 100vw" />
+			</div>
+			<div class="prosa">
+				<p>
+					Ein Mittelwert verschweigt, was dahintersteckt. Wächst eine Kultur langsam, weil alle Zellen langsam wachsen? Oder
+					weil ein Teil sich zügig teilt und der Rest gar nicht? Für die Kultur als Ganzes sieht beides gleich aus.
+				</p>
+				<p>
+					Wer die Zellen einzeln verfolgt, sieht den Unterschied – und kann gezielt untersuchen, wie Lichtmenge, Lichtfarbe
+					oder Nährstoffe das Wachstum verändern.
+				</p>
+			</div>
+		</div>
+	</section>
+
+	<section class="abschnitt abschnitt--eng">
+		<div class="rahmen zweispaltig">
+			<div class="mit-foto">
+				<h2>Warum <em>Chlorella vulgaris</em>?</h2>
+				<Foto id="algenkulturen" sizes="(min-width: 56rem) 26rem, 100vw" />
+			</div>
+			<div class="prosa">
+				<p>
+					<em>Chlorella vulgaris</em> ist eine einzellige Grünalge und eine der am besten untersuchten Mikroalgen. In der
+					Biotechnologie ist sie weit verbreitet.
+				</p>
+				<p>
+					Für die Bildanalyse ist sie ein anspruchsvoller Fall: Die Zellen sind klein und rund, und sie teilen sich nicht
+					einfach in zwei – aus einer Mutterzelle gehen mehrere Tochterzellen hervor. Wer Wachstum auf Einzelzellebene
+					messen will, muss solche Teilungen im Bild zuverlässig erkennen.
+				</p>
+			</div>
+		</div>
+	</section>
+
+	<section id="ansatz" class="abschnitt abschnitt--linie">
+		<div class="rahmen">
+			<div class="abschnittskopf">
+				<div>
+					<p class="etikett">Ansatz</p>
+					<h2>Wie die Plattform arbeitet</h2>
+				</div>
+			</div>
+			<Ablauf />
+
+			<dl class="felder">
+				{
+					arbeitsfelder.map((feld) => (
+						<div>
+							<dt>{feld.titel}</dt>
+							<dd>
+								{feld.text}
+								{feld.einblick && (
+									<a class="einblick" href={pfad(feld.einblick.ziel)}>
+										{feld.einblick.titel} <span aria-hidden="true">→</span>
+									</a>
+								)}
+							</dd>
+						</div>
+					))
+				}
+			</dl>
+		</div>
+	</section>
+
+	<section class="abschnitt abschnitt--linie">
+		<div class="rahmen zweispaltig">
+			<h2>Stand</h2>
+			<div class="prosa">
+				<p>
+					Das Vorhaben läuft. Derzeit bauen wir die Plattform auf und nehmen ihre Komponenten nacheinander in Betrieb. Über
+					den Fortgang berichten wir im <a href={pfad('/blog/')}>Blog</a>.
+				</p>
+			</div>
+		</div>
+	</section>
+
+	<section class="abschnitt abschnitt--eng">
+		<div class="rahmen zweispaltig">
+			<h2>Perspektive</h2>
+			<div class="prosa">
+				<p>
+					Eine Plattform, in der Licht, Pumpen, Mikroskop und Auswertung zusammenarbeiten, ist bereits ein Stück
+					Laborautomatisierung. Über das aktuelle Vorhaben hinaus beschäftigt uns deshalb die Automatisierung von
+					Laborabläufen: Versuche, die von der Kultivierung bis zur Auswertung selbstständig und reproduzierbar ablaufen.
+				</p>
+				<p>
+					Fragen zum Vorhaben beantworten wir gern – <a href={pfad('/kontakt/')}>zum Kontakt</a>.
+				</p>
+			</div>
+		</div>
+	</section>
+</Basis>
+
+<style>
+	.seitenkopf h1 {
+		max-width: 20ch;
+	}
+
+	.zweispaltig {
+		display: grid;
+		grid-template-columns: minmax(0, 1fr) minmax(0, 1.6fr);
+		gap: 1.5rem clamp(2rem, 6vw, 5rem);
+		align-items: start;
+	}
+
+	.zweispaltig h2 {
+		font-size: clamp(1.6rem, 2.8vw, 2.2rem);
+	}
+
+	.mit-foto {
+		display: grid;
+		gap: 1.5rem;
+	}
+
+	/* Arbeitsfelder unter dem Ablaufbild. */
+	.felder {
+		display: grid;
+		grid-template-columns: 1fr 1fr;
+		gap: 0 clamp(2rem, 6vw, 5rem);
+		margin: clamp(2.5rem, 6vw, 4rem) 0 0;
+		border-top: 1.5px solid var(--tinte);
+	}
+
+	.felder div {
+		padding-block: 1.5rem 1.75rem;
+		border-bottom: 1px solid var(--linie);
+	}
+
+	.felder dt {
+		margin-bottom: 0.5rem;
+		font-size: 1.3rem;
+		font-weight: 600;
+		line-height: 1.2;
+		letter-spacing: -0.012em;
+	}
+
+	.felder dd {
+		margin: 0;
+		max-width: 34rem;
+		color: var(--tinte-2);
+	}
+
+	.einblick {
+		display: block;
+		margin-top: 0.75rem;
+		font-size: 0.95rem;
+		font-weight: 500;
+		color: var(--tinte);
+	}
+
+	@media (max-width: 56rem) {
+		.zweispaltig,
+		.felder {
+			grid-template-columns: 1fr;
+		}
+	}
+</style>

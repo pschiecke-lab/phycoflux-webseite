@@ -1,0 +1,85 @@
+---
+import '../styles/global.css';
+import { Font } from 'astro:assets';
+import Fuss from '../components/Fuss.astro';
+import Kopf from '../components/Kopf.astro';
+import { pfad } from '../lib/pfad';
+import { SEITE } from '../site.config';
+
+interface Props {
+	/** Seitentitel ohne „– Phycoflux“. Auf der Startseite weglassen. */
+	titel?: string;
+	beschreibung?: string;
+	/** 'article' für Blogbeiträge. */
+	art?: 'website' | 'article';
+}
+
+const { titel, beschreibung = SEITE.beschreibung, art = 'website' } = Astro.props;
+
+const voll = titel ? `${titel} – ${SEITE.name}` : `${SEITE.name} – ${SEITE.untertitel}`;
+const kanonisch = new URL(Astro.url.pathname, Astro.site);
+const vorschaubild = new URL(pfad('/og.png'), Astro.site);
+
+// Nur die Seite unter der eigenen Domain soll in Suchmaschinen erscheinen,
+// nicht die Vorschau auf GitHub Pages.
+const oeffentlich = Astro.site?.hostname === SEITE.domain;
+
+const organisation = {
+	'@context': 'https://schema.org',
+	'@type': 'Organization',
+	name: SEITE.name,
+	url: `https://${SEITE.domain}/`,
+	email: SEITE.email,
+	address: {
+		'@type': 'PostalAddress',
+		streetAddress: SEITE.adresse.strasse,
+		postalCode: SEITE.adresse.plz,
+		addressLocality: SEITE.adresse.ort,
+		addressCountry: 'DE',
+	},
+};
+---
+
+<!doctype html>
+<html lang="de">
+	<head>
+		<meta charset="utf-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1" />
+		<title>{voll}</title>
+		<meta name="description" content={beschreibung} />
+		<link rel="canonical" href={kanonisch} />
+		{!oeffentlich && <meta name="robots" content="noindex, nofollow" />}
+
+		<link rel="icon" type="image/svg+xml" href={pfad('/favicon.svg')} />
+		<link rel="icon" type="image/png" sizes="32x32" href={pfad('/favicon-32.png')} />
+		<link rel="apple-touch-icon" href={pfad('/apple-touch-icon.png')} />
+		<meta name="theme-color" content="#f3fbf7" media="(prefers-color-scheme: light)" />
+		<meta name="theme-color" content="#062229" media="(prefers-color-scheme: dark)" />
+
+		<link rel="alternate" type="application/rss+xml" title={`${SEITE.name} – Blog`} href={pfad('/rss.xml')} />
+		<link rel="sitemap" href={pfad('/sitemap-index.xml')} />
+
+		<Font cssVariable="--font-outfit" preload />
+		<Font cssVariable="--font-source-serif" />
+		<Font cssVariable="--font-plex-mono" />
+
+		<meta property="og:type" content={art} />
+		<meta property="og:site_name" content={SEITE.name} />
+		<meta property="og:locale" content="de_DE" />
+		<meta property="og:url" content={kanonisch} />
+		<meta property="og:title" content={titel ?? `${SEITE.name} – ${SEITE.untertitel}`} />
+		<meta property="og:description" content={beschreibung} />
+		<meta property="og:image" content={vorschaubild} />
+		<meta name="twitter:card" content="summary_large_image" />
+
+		<script type="application/ld+json" set:html={JSON.stringify(organisation)} />
+	</head>
+	<body>
+		<a class="sprunglink" href="#inhalt">Zum Inhalt springen</a>
+		<Kopf />
+		<main id="inhalt">
+			<slot />
+		</main>
+		<Fuss />
+	</body>
+</html>

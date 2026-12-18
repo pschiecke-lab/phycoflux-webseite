@@ -1,0 +1,138 @@
+---
+import { NAVIGATION, SEITE } from '../site.config';
+import { pfad } from '../lib/pfad';
+import Logo from './Logo.astro';
+
+const jahr = new Date().getFullYear();
+---
+
+<footer class="fuss dunkel">
+	<div class="rahmen">
+		<div class="fuss-oben">
+			<div class="fuss-marke">
+				<a href={pfad('/')} aria-label="Phycoflux – zur Startseite"><Logo /></a>
+				<p>{SEITE.untertitel}</p>
+			</div>
+
+			<nav aria-label="Seiten">
+				<h2>Seiten</h2>
+				<ul>
+					{NAVIGATION.map((eintrag) => <li><a href={pfad(eintrag.pfad)}>{eintrag.titel}</a></li>)}
+				</ul>
+			</nav>
+
+			<div>
+				<h2>Kontakt</h2>
+				<address>
+					{SEITE.name}<br />
+					{SEITE.adresse.strasse}<br />
+					{`${SEITE.adresse.plz} ${SEITE.adresse.ort}`}
+				</address>
+				<p><a href={`mailto:${SEITE.email}`}>{SEITE.email}</a></p>
+			</div>
+
+			<nav aria-label="Rechtliches und Abo">
+				<h2>Mehr</h2>
+				<ul>
+					<li><a href={pfad('/rss.xml')}>Blog als RSS-Feed</a></li>
+					<li><a href={pfad('/impressum/')}>Impressum</a></li>
+					<li><a href={pfad('/datenschutz/')}>Datenschutz</a></li>
+				</ul>
+			</nav>
+		</div>
+
+		<p class="fuss-unten">© {jahr} {SEITE.name} · {SEITE.adresse.ort}</p>
+	</div>
+</footer>
+
+<style>
+	.fuss {
+		--bg: #072831;
+		background: var(--bg);
+		padding-block: clamp(3rem, 7vw, 5rem) 2rem;
+		font-size: 0.975rem;
+	}
+
+	.fuss-oben {
+		display: grid;
+		grid-template-columns: 1.6fr repeat(3, 1fr);
+		gap: 2.5rem 2rem;
+	}
+
+	.fuss-marke :global(svg) {
+		height: 2.6rem;
+		width: auto;
+	}
+
+	.fuss-marke a {
+		display: inline-block;
+		line-height: 0;
+	}
+
+	.fuss-marke p {
+		margin-top: 1rem;
+		max-width: 16rem;
+		color: var(--tinte-2);
+		font-weight: 300;
+	}
+
+	h2 {
+		margin-bottom: 0.9rem;
+		font-family: var(--schrift-mono);
+		font-size: 0.72rem;
+		font-weight: 500;
+		letter-spacing: 0.09em;
+		text-transform: uppercase;
+		color: var(--tinte-3);
+	}
+
+	ul {
+		margin: 0;
+		padding: 0;
+		list-style: none;
+	}
+
+	li + li {
+		margin-top: 0.45rem;
+	}
+
+	address {
+		font-style: normal;
+		margin-bottom: 0.6rem;
+	}
+
+	a {
+		text-decoration: none;
+	}
+
+	a:hover {
+		text-decoration: underline;
+		text-decoration-color: var(--akzent);
+	}
+
+	.fuss-unten {
+		margin-top: clamp(2.5rem, 6vw, 4rem);
+		padding-top: 1.5rem;
+		border-top: 1px solid var(--linie);
+		font-family: var(--schrift-mono);
+		font-size: 0.75rem;
+		letter-spacing: 0.04em;
+		color: var(--tinte-3);
+	}
+
+	@media (max-width: 56rem) {
+		.fuss-oben {
+			grid-template-columns: 1fr 1fr;
+		}
+
+		.fuss-marke {
+			grid-column: 1 / -1;
+		}
+	}
+
+	@media (max-width: 30rem) {
+		.fuss-oben {
+			grid-template-columns: 1fr;
+		}
+	}
+</style>

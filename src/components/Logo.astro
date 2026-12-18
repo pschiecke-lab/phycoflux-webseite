@@ -1,0 +1,42 @@
+---
+import { ACHSE, FLUX, PHYCO, SICHEL } from '../data/logo';
+
+// Phycoflux-Logo, einfarbig. Die Pfade stammen unverändert aus
+// „phycoflux-logo-einfarbig-dunkel.svg“; statt einer festen Farbe nimmt das Logo
+// die Schriftfarbe seiner Umgebung an (dunkel auf hell, hell auf dunkel).
+interface Props {
+	/** 'logo' = Bildmarke mit Schriftzug, 'bildmarke' = nur das Φ. */
+	form?: 'logo' | 'bildmarke';
+	class?: string;
+}
+
+const { form = 'logo', class: klasse } = Astro.props;
+
+---
+
+{
+	form === 'bildmarke' ? (
+		<svg class={klasse} xmlns="http://www.w3.org/2000/svg" viewBox="30 8 146 184" fill="currentColor" aria-hidden="true">
+			<path d={ACHSE} />
+			<path d={SICHEL} />
+		</svg>
+	) : (
+		<svg
+			class={klasse}
+			xmlns="http://www.w3.org/2000/svg"
+			viewBox="-6 -100.19 570.29 152.07"
+			fill="currentColor"
+			role="img"
+			aria-label="Phycoflux"
+		>
+			<g transform="translate(-29.57 -101.97) scale(0.77817)">
+				<path d={ACHSE} />
+				<path d={SICHEL} />
+			</g>
+			<g transform="translate(124.69 0)">
+				<path d={PHYCO} />
+				<path d={FLUX} />
+			</g>
+		</svg>
+	)
+}

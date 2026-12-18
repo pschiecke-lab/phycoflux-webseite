@@ -1,0 +1,217 @@
+---
+import { NAVIGATION } from '../site.config';
+import { istAktiv, pfad } from '../lib/pfad';
+import Logo from './Logo.astro';
+
+const aktuell = Astro.url.pathname;
+---
+
+<header class="kopf">
+	<div class="rahmen kopf-innen">
+		<a class="kopf-logo" href={pfad('/')} aria-label="Phycoflux – zur Startseite">
+			<Logo />
+		</a>
+
+		<button class="menue-knopf" type="button" aria-expanded="false" aria-controls="hauptnavigation">
+			<span class="menue-strich" aria-hidden="true"></span>
+			<span class="nur-vorlesen">Menü</span>
+		</button>
+
+		<nav id="hauptnavigation" class="navigation" aria-label="Hauptnavigation">
+			<ul>
+				{
+					NAVIGATION.map((eintrag) => (
+						<li>
+							<a href={pfad(eintrag.pfad)} aria-current={istAktiv(aktuell, eintrag.pfad) ? 'page' : undefined}>
+								{eintrag.titel}
+							</a>
+						</li>
+					))
+				}
+			</ul>
+		</nav>
+	</div>
+</header>
+
+<script>
+	const knopf = document.querySelector<HTMLButtonElement>('.menue-knopf');
+	const kopf = document.querySelector<HTMLElement>('.kopf');
+
+	knopf?.addEventListener('click', () => {
+		const offen = knopf.getAttribute('aria-expanded') === 'true';
+		knopf.setAttribute('aria-expanded', String(!offen));
+		kopf?.toggleAttribute('data-menue-offen', !offen);
+	});
+
+	document.addEventListener('keydown', (ereignis) => {
+		if (ereignis.key === 'Escape' && knopf?.getAttribute('aria-expanded') === 'true') {
+			knopf.setAttribute('aria-expanded', 'false');
+			kopf?.removeAttribute('data-menue-offen');
+			knopf.focus();
+		}
+	});
+</script>
+
+<style>
+	.kopf {
+		position: sticky;
+		top: 0;
+		z-index: 50;
+		background: color-mix(in srgb, var(--bg) 86%, transparent);
+		backdrop-filter: blur(14px) saturate(1.4);
+		-webkit-backdrop-filter: blur(14px) saturate(1.4);
+		border-bottom: 1px solid var(--linie);
+	}
+
+	.kopf-innen {
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+		gap: 1.5rem;
+		min-height: 4.5rem;
+	}
+
+	.kopf-logo {
+		display: block;
+		flex: none;
+		color: var(--tinte);
+		line-height: 0;
+	}
+
+	.kopf-logo :global(svg) {
+		height: 2.35rem;
+		width: auto;
+	}
+
+	.navigation ul {
+		display: flex;
+		gap: clamp(0.25rem, 1.6vw, 1.1rem);
+		margin: 0;
+		padding: 0;
+		list-style: none;
+	}
+
+	.navigation a {
+		display: block;
+		padding: 0.5rem 0.7rem;
+		border-radius: 999px;
+		font-size: 1rem;
+		font-weight: 500;
+		text-decoration: none;
+		color: var(--tinte-2);
+		transition:
+			color 0.15s ease,
+			background-color 0.15s ease;
+	}
+
+	.navigation a:hover {
+		color: var(--tinte);
+		background: color-mix(in srgb, var(--tinte) 7%, transparent);
+	}
+
+	.navigation a[aria-current='page'] {
+		color: var(--tinte);
+		box-shadow: inset 0 -2px 0 var(--akzent);
+		border-radius: 0;
+	}
+
+	.menue-knopf {
+		display: none;
+		width: 2.75rem;
+		height: 2.75rem;
+		padding: 0;
+		border: 1.5px solid var(--linie-stark);
+		border-radius: 50%;
+		background: transparent;
+		color: var(--tinte);
+		cursor: pointer;
+	}
+
+	.menue-strich,
+	.menue-strich::before,
+	.menue-strich::after {
+		display: block;
+		width: 1.1rem;
+		height: 2px;
+		margin-inline: auto;
+		background: currentColor;
+		border-radius: 2px;
+		transition:
+			transform 0.2s ease,
+			background-color 0.2s ease;
+	}
+
+	.menue-strich {
+		position: relative;
+	}
+
+	.menue-strich::before,
+	.menue-strich::after {
+		content: '';
+		position: absolute;
+		left: 0;
+	}
+
+	.menue-strich::before {
+		transform: translateY(-6px);
+	}
+
+	.menue-strich::after {
+		transform: translateY(6px);
+	}
+
+	.menue-knopf[aria-expanded='true'] .menue-strich {
+		background: transparent;
+	}
+
+	.menue-knopf[aria-expanded='true'] .menue-strich::before {
+		transform: rotate(45deg);
+	}
+
+	.menue-knopf[aria-expanded='true'] .menue-strich::after {
+		transform: rotate(-45deg);
+	}
+
+	@media (max-width: 47.99rem) {
+		.kopf-innen {
+			flex-wrap: wrap;
+			min-height: 4rem;
+		}
+
+		.kopf-logo :global(svg) {
+			height: 2.1rem;
+		}
+
+		.menue-knopf {
+			display: block;
+		}
+
+		.navigation {
+			display: none;
+			flex-basis: 100%;
+			padding-bottom: 1rem;
+		}
+
+		.kopf[data-menue-offen] .navigation {
+			display: block;
+		}
+
+		.navigation ul {
+			flex-direction: column;
+			gap: 0;
+			border-top: 1px solid var(--linie);
+		}
+
+		.navigation a {
+			padding: 0.85rem 0.25rem;
+			border-radius: 0;
+			border-bottom: 1px solid var(--linie);
+			font-size: 1.15rem;
+		}
+
+		.navigation a[aria-current='page'] {
+			box-shadow: inset 3px 0 0 var(--akzent);
+			padding-left: 0.9rem;
+		}
+	}
+</style>

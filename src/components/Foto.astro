@@ -1,0 +1,181 @@
+---
+// Bildplatz: zeigt das Foto aus src/assets/fotos/<id>.jpg – oder, solange es fehlt,
+// einen Platzhalter mit der Beschreibung des Motivs aus src/data/fotos.ts.
+import { Image } from 'astro:assets';
+import { FOTOS, type FotoId } from '../data/fotos';
+import { fotoDatei } from '../lib/fotos';
+
+interface Props {
+	id: FotoId;
+	/** Bildunterschrift (optional). */
+	unterschrift?: string;
+	/** Hinweis für den Browser, wie breit das Bild dargestellt wird. */
+	sizes?: string;
+	/** true für Bilder ganz oben auf der Seite. */
+	sofort?: boolean;
+	/** Motivbeschreibung im Platzhalter weglassen (für kleine Bildplätze). */
+	knapp?: boolean;
+	class?: string;
+}
+
+const { id, unterschrift, sizes = '(min-width: 74rem) 70rem, 100vw', sofort = false, knapp = false, class: klasse } = Astro.props;
+
+const wunsch = FOTOS[id];
+if (!wunsch) {
+	throw new Error(`Unbekannter Bildplatz „${id}“. Bitte in src/data/fotos.ts eintragen.`);
+}
+
+const bild = fotoDatei(id);
+const [breite, hoehe] = wunsch.format.split(':').map(Number);
+const artText = { Foto: 'Foto folgt', Mikroskopbild: 'Mikroskopbild folgt', Screenshot: 'Bildschirmfoto folgt' }[wunsch.art];
+---
+
+<figure class:list={['foto', klasse]}>
+	{
+		bild ? (
+			<Image
+				src={bild}
+				alt={wunsch.alt}
+				widths={[480, 800, 1200, 1800]}
+				sizes={sizes}
+				loading={sofort ? 'eager' : 'lazy'}
+				style={`aspect-ratio:${breite}/${hoehe}`}
+			/>
+		) : (
+			<div
+				class:list={['platzhalter', { 'platzhalter--knapp': knapp }]}
+				style={`aspect-ratio:${breite}/${hoehe}`}
+				role="img"
+				aria-label={`Platzhalter – ${artText}: ${wunsch.titel}`}
+			>
+				<span class="platzhalter-art">{artText}</span>
+				<span class="platzhalter-format">{wunsch.format}</span>
+				<div class="platzhalter-mitte">
+					<svg viewBox="0 0 48 48" width="40" height="40" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+						<path d="M6 16a4 4 0 0 1 4-4h5l3-4h12l3 4h5a4 4 0 0 1 4 4v18a4 4 0 0 1-4 4H10a4 4 0 0 1-4-4Z" />
+						<circle cx="24" cy="25" r="7.5" />
+					</svg>
+					<strong>{wunsch.titel}</strong>
+					<span class="platzhalter-motiv">{wunsch.motiv}</span>
+				</div>
+			</div>
+		)
+	}
+	{unterschrift && <figcaption>{unterschrift}</figcaption>}
+</figure>
+
+<style>
+	.foto {
+		margin: 0;
+		container-type: inline-size;
+	}
+
+	.foto :global(img) {
+		width: 100%;
+		height: auto;
+		object-fit: cover;
+		border-radius: var(--radius);
+		background: var(--flaeche-2);
+	}
+
+	figcaption {
+		margin-top: 0.7rem;
+		font-family: var(--schrift-kopf);
+		font-size: 0.9rem;
+		line-height: 1.45;
+		color: var(--tinte-2);
+	}
+
+	.platzhalter {
+		position: relative;
+		display: grid;
+		place-items: center;
+		width: 100%;
+		padding: 2.75rem 1.25rem 1.5rem;
+		border: 1.5px dashed var(--linie-stark);
+		border-radius: var(--radius);
+		color: var(--tinte-2);
+		background:
+			repeating-linear-gradient(
+				-45deg,
+				transparent 0 11px,
+				color-mix(in srgb, var(--tinte) 4.5%, transparent) 11px 12px
+			),
+			color-mix(in srgb, var(--akzent) 7%, var(--flaeche));
+		overflow: hidden;
+	}
+
+	.platzhalter-art,
+	.platzhalter-format {
+		position: absolute;
+		top: 0.85rem;
+		font-family: var(--schrift-mono);
+		font-size: 0.68rem;
+		font-weight: 500;
+		letter-spacing: 0.09em;
+		text-transform: uppercase;
+	}
+
+	.platzhalter-art {
+		left: 0.95rem;
+		padding: 0.25em 0.6em;
+		border-radius: 999px;
+		background: var(--tinte);
+		color: var(--bg);
+	}
+
+	.platzhalter-format {
+		right: 1rem;
+		padding-top: 0.25em;
+		color: var(--tinte-3);
+	}
+
+	.platzhalter-mitte {
+		display: flex;
+		flex-direction: column;
+		align-items: center;
+		gap: 0.45rem;
+		max-width: 30rem;
+		text-align: center;
+		font-family: var(--schrift-kopf);
+	}
+
+	.platzhalter-mitte svg {
+		opacity: 0.55;
+		margin-bottom: 0.2rem;
+	}
+
+	.platzhalter-mitte strong {
+		font-size: clamp(1rem, 4.5cqi, 1.35rem);
+		font-weight: 600;
+		line-height: 1.15;
+		letter-spacing: -0.01em;
+		color: var(--tinte);
+	}
+
+	.platzhalter-motiv {
+		font-size: 0.9rem;
+		line-height: 1.4;
+	}
+
+	.platzhalter--knapp .platzhalter-motiv {
+		display: none;
+	}
+
+	/* Schmale Bildplätze: nur Symbol und Titel. */
+	@container (max-width: 21rem) {
+		.platzhalter {
+			padding-inline: 0.75rem;
+		}
+
+		.platzhalter-motiv,
+		.platzhalter-format {
+			display: none;
+		}
+
+		.platzhalter-mitte svg {
+			width: 30px;
+			height: 30px;
+		}
+	}
+</style>

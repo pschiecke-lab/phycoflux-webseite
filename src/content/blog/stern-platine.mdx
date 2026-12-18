@@ -1,0 +1,31 @@
+---
+titel: 'Drei LEDs auf 20 Millimetern'
+beschreibung: 'Für das Wachstumslicht haben wir eine kleine LED-Platine entworfen, auf der sich jede Farbe einzeln ansteuern lässt.'
+datum: 2026-12-17T09:00:00
+autor: 'Philipp & Timo'
+themen: ['Licht', 'Elektronik']
+titelbild: ../../assets/abbildungen/wachstums-led-stern.png
+titelbildAlt: 'Layout einer sechseckigen LED-Platine: drei LED-Plätze in der Mitte, außen sechs Lötflächen mit den Beschriftungen 1+ bis 3−'
+---
+
+Wie viel Licht welcher Farbe braucht eine Alge, um gut zu wachsen? Wer das untersuchen will, muss Rot, Blau und Weiß unabhängig voneinander einstellen können. Fertige LED-Module machen das schwer: Meist sind die LEDs darauf fest in Reihe geschaltet.
+
+Für unser Wachstumslicht haben wir deshalb eine eigene Platine entworfen.
+
+## Ein Sechseck mit sechs Anschlüssen
+
+Die Platine ist ein Sechseck mit 20 mm Schlüsselweite. In der Mitte sitzen drei Hochleistungs-LEDs dicht beieinander, sodass das Licht der drei Farben fast aus einem Punkt kommt.
+
+Entscheidend ist der Rand: Jede LED hat dort ihre eigenen Lötflächen für Plus und Minus. Die drei LEDs lassen sich einzeln betreiben, in Reihe schalten oder nach Farbe trennen. Für die Kühlung ist die Platine als Aluminium-Platine ausgelegt.
+
+## Gezeichnet vom Skript
+
+Das Layout ist nicht von Hand gezeichnet. Ein Skript erzeugt die Geometrie, setzt 16 Stück zu einem Fertigungsnutzen zusammen und schreibt die Fertigungsdaten. Ändert sich ein Maß, entsteht alles neu.
+
+![Fertigungsnutzen mit vier mal vier sechseckigen Platinen](../../assets/abbildungen/wachstums-led-nutzen.png)
+
+*16 Platinen auf einem Nutzen.*
+
+## Wie es weitergeht
+
+Betrieben werden die LEDs an unserem [LED-Treiber](/blog/licht-ohne-flimmern/), jede Farbe an einem eigenen Kanal. Als Nächstes legen wir fest, wie Verdrahtung und Kühlung im fertigen Aufbau aussehen.

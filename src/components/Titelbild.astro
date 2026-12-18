@@ -1,0 +1,66 @@
+---
+// Titelbild eines Beitrags. Reihenfolge:
+// 1. echtes Foto (Bildplatz, zu dem eine Datei vorliegt), 2. Abbildung (titelbild), 3. Platzhalter.
+import type { ImageMetadata } from 'astro';
+import { Image } from 'astro:assets';
+import { istFotoId } from '../data/fotos';
+import { fotoDatei } from '../lib/fotos';
+import Foto from './Foto.astro';
+
+interface Props {
+	titelfoto?: string;
+	titelbild?: ImageMetadata;
+	titelbildAlt?: string;
+}
+
+const { titelfoto, titelbild, titelbildAlt = '' } = Astro.props;
+
+if (titelfoto && !istFotoId(titelfoto)) {
+	throw new Error(`Unbekannter Bildplatz „${titelfoto}“ in „titelfoto“. Bitte in src/data/fotos.ts eintragen.`);
+}
+
+const fotoId = titelfoto && istFotoId(titelfoto) ? titelfoto : undefined;
+const fotoDa = fotoId ? Boolean(fotoDatei(fotoId)) : false;
+const hatBild = Boolean(fotoId || titelbild);
+---
+
+{
+	hatBild && (
+		<div class="titelbild">
+			{fotoId && fotoDa ? (
+				<Foto id={fotoId} sofort />
+			) : titelbild ? (
+				<Image
+					class="abbildung"
+					src={titelbild}
+					alt={titelbildAlt}
+					widths={[480, 800, 1200, 1800]}
+					sizes="(min-width: 74rem) 70rem, 100vw"
+					loading="eager"
+				/>
+			) : fotoId ? (
+				<Foto id={fotoId} />
+			) : null}
+		</div>
+	)
+}
+
+<style>
+	.titelbild :global(img.abbildung) {
+		width: 100%;
+		height: auto;
+		/* Hohe Zeichnungen nicht bildschirmfüllend zeigen. */
+		max-height: 34rem;
+		object-fit: contain;
+		border-radius: var(--radius);
+		border: 1px solid var(--linie);
+		background: #fff;
+	}
+
+	/* Fotos als breites Band. */
+	.titelbild :global(.foto img),
+	.titelbild :global(.platzhalter) {
+		aspect-ratio: 16 / 7 !important;
+		object-fit: cover;
+	}
+</style>

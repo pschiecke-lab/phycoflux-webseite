@@ -1,0 +1,41 @@
+---
+titel: 'Licht ohne Flimmern'
+beschreibung: 'Warum wir die Beleuchtung für das Mikroskop selbst entwickeln und was erste Messungen zeigen.'
+datum: 2026-12-17T10:00:00
+autor: 'Philipp & Timo'
+themen: ['Licht', 'Elektronik']
+titelbild: ../../assets/abbildungen/led-treiber-5k-platine.png
+titelbildAlt: 'Rendering einer Leiterplatte mit fünf gleich aufgebauten Regelkanälen nebeneinander, darüber Schraubklemmen für die LEDs'
+---
+
+Wer Algen unter dem Mikroskop beim Wachsen beobachten will, braucht zweierlei Licht: eines, das die Zellen wachsen lässt, und eines, mit dem die Kamera misst. Beide müssen sich fein dosieren lassen – und genau das liefern, was eingestellt ist.
+
+## Das Problem mit dem Dimmen
+
+Die meisten LED-Dimmer arbeiten mit Pulsweitenmodulation, kurz PWM: Die LED wird sehr schnell ein- und ausgeschaltet, und je länger die Pausen, desto dunkler erscheint sie. Das Auge merkt davon nichts. Eine Kamera mit kurzer Belichtungszeit schon – je nachdem, wie viele Lichtpulse in eine Belichtung fallen, wird das Bild heller oder dunkler.
+
+Für die Algen wäre gepulstes Licht außerdem eine zusätzliche Versuchsgröße. Die möchten wir nur dann haben, wenn wir sie bewusst einstellen.
+
+## Der Ansatz
+
+Unser LED-Treiber dimmt deshalb nicht über die Zeit, sondern über den Strom: Jeder Kanal regelt analog genau den Strom, der eingestellt ist. Die LED leuchtet gleichmäßig, bei jeder Helligkeit.
+
+Das Gerät hat fünf Kanäle – für Hellfeld, Fluoreszenz-Messlicht und Wachstumslicht in drei Farben. Es lässt sich am Gerät, vom Rechner und aus der Mikroskop-Software heraus bedienen. Über einen Trigger-Eingang kann die Kamera das Licht schalten, sodass zum Beispiel das Wachstumslicht während einer Messung aus ist.
+
+![Entwurf des Gehäuses: flaches, dunkles Aluminiumgehäuse mit Display, zwei Tasten und Drehknopf in der Frontblende](../../assets/abbildungen/led-treiber-gehaeuse.png)
+
+*Entwurf des Gehäuses (Rendering).*
+
+## Erste Messungen
+
+| Messung | Ergebnis |
+| --- | --- |
+| Abweichung vom Sollwert nach Kalibrierung | bis 1 A höchstens 1 mA |
+| Einschalten bis 90 % des Sollwerts | 0,40 ms bei 1 A |
+| Überschwingen beim Einschalten | keines |
+
+Eine Erkenntnis am Rande: Je kleiner der Strom, desto später beginnt er nach dem Einschalten zu steigen. Für Dauerlicht spielt das keine Rolle; für sehr kurze Lichtpulse braucht es genügend Strom.
+
+## Wie es weitergeht
+
+Als Nächstes stehen Tests unter Dauerlast und der Betrieb zusammen mit der Kamera an.

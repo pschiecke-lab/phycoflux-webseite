@@ -1,0 +1,100 @@
+---
+import Basis from '../layouts/Basis.astro';
+import { RECHT, SEITE } from '../site.config';
+
+const telefonLink = SEITE.telefon.replace(/[^+\d]/g, '');
+const anbieter = RECHT.firmierung || SEITE.name;
+---
+
+<Basis titel="Impressum" beschreibung="Impressum und Anbieterkennzeichnung von Phycoflux.">
+	<header class="seitenkopf">
+		<div class="rahmen">
+			<p class="etikett">Rechtliches</p>
+			<h1>Impressum</h1>
+		</div>
+	</header>
+
+	<section class="abschnitt abschnitt--eng">
+		<div class="rahmen">
+			<div class="prosa">
+				<h2>Angaben gemäß § 5 DDG</h2>
+				<p>
+					{anbieter}<br />
+					{SEITE.adresse.strasse}<br />
+					{`${SEITE.adresse.plz} ${SEITE.adresse.ort}`}<br />
+					{SEITE.adresse.land}
+				</p>
+
+				{
+					RECHT.vertreten.length > 0 && (
+						<>
+							<h2>Vertreten durch</h2>
+							<p>{RECHT.vertreten.join(', ')}</p>
+						</>
+					)
+				}
+
+				<h2>Kontakt</h2>
+				<p>
+					E-Mail: <a href={`mailto:${SEITE.email}`}>{SEITE.email}</a>
+					{
+						SEITE.telefon && (
+							<>
+								<br />
+								Telefon: <a href={`tel:${telefonLink}`}>{SEITE.telefon}</a>
+							</>
+						)
+					}
+				</p>
+
+				{
+					RECHT.register && (
+						<>
+							<h2>Registereintrag</h2>
+							<p>{RECHT.register}</p>
+						</>
+					)
+				}
+
+				{
+					RECHT.ustId && (
+						<>
+							<h2>Umsatzsteuer-ID</h2>
+							<p>Umsatzsteuer-Identifikationsnummer gemäß § 27 a Umsatzsteuergesetz: {RECHT.ustId}</p>
+						</>
+					)
+				}
+
+				{
+					RECHT.inhaltlichVerantwortlich && (
+						<>
+							<h2>Verantwortlich für den Inhalt</h2>
+							<p>
+								{RECHT.inhaltlichVerantwortlich} (Anschrift wie oben), verantwortlich gemäß § 18 Abs. 2 MStV.
+							</p>
+						</>
+					)
+				}
+
+				<h2>Verbraucherstreitbeilegung</h2>
+				<p>
+					Wir sind nicht bereit und nicht verpflichtet, an Streitbeilegungsverfahren vor einer Verbraucherschlichtungsstelle
+					teilzunehmen.
+				</p>
+
+				<h2>Haftung für Inhalte und Links</h2>
+				<p>
+					Die Inhalte dieser Seiten erstellen wir mit Sorgfalt. Für Richtigkeit, Vollständigkeit und Aktualität übernehmen
+					wir keine Gewähr. Für Inhalte verlinkter fremder Seiten sind deren Betreiber verantwortlich; beim Setzen der Links
+					waren keine Rechtsverstöße erkennbar.
+				</p>
+
+				<h2>Urheberrecht</h2>
+				<p>
+					Texte, Bilder und Abbildungen auf dieser Seite stammen von uns, soweit nicht anders angegeben. Eine Verwendung
+					über die Grenzen des Urheberrechts hinaus bedarf unserer Zustimmung.
+				</p>
+			</div>
+		</div>
+	</section>
+</Basis>

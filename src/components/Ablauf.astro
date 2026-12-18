@@ -1,0 +1,241 @@
+---
+// Ablauf der Plattform als Kette: Pumpe → Chip (mit Licht) → Mikroskop → Bildanalyse → Ergebnis.
+const schritte = [
+	{ titel: 'Pumpe', text: 'Pumpen dosieren das Nährmedium.' },
+	{ titel: 'Chip', text: 'Die Zellen wachsen in durchströmten Kammern.', licht: true },
+	{ titel: 'Mikroskop', text: 'Die Kamera nimmt Bildserien auf.' },
+	{ titel: 'Bildanalyse', text: 'Die Software erkennt jede Zelle in jedem Bild.' },
+	{ titel: 'Ergebnis', text: 'Wachstum für jede einzelne Zelle.' },
+];
+---
+
+<div class="ablauf">
+	<ol class="kette">
+		{
+			schritte.map((schritt, i) => (
+				<li class:list={['knoten', { 'knoten--ergebnis': i === schritte.length - 1 }]}>
+					{schritt.licht && (
+						<div class="licht">
+							<span class="licht-zeichen" aria-hidden="true" />
+							<p>
+								<strong>Licht</strong>
+								Wachstums- und Messlicht, flimmerfrei und getrennt schaltbar
+							</p>
+						</div>
+					)}
+					<span class="nummer" aria-hidden="true">
+						{String(i + 1).padStart(2, '0')}
+					</span>
+					<h3>{schritt.titel}</h3>
+					<p>{schritt.text}</p>
+				</li>
+			))
+		}
+	</ol>
+	<p class="steuerung">
+		<span>Steuerung</span>
+		Licht, Medienfluss und Aufnahme folgen einem gemeinsamen, einstellbaren Ablauf.
+	</p>
+</div>
+
+<style>
+	.ablauf {
+		--luecke: 1.4rem;
+	}
+
+	.kette {
+		display: grid;
+		grid-template-columns: repeat(5, 1fr);
+		gap: var(--luecke);
+		margin: 0;
+		padding: 7.5rem 0 0;
+		list-style: none;
+	}
+
+	.knoten {
+		position: relative;
+		padding: 1.1rem 1.1rem 1.3rem;
+		background: var(--flaeche);
+		border: 1px solid var(--linie);
+		border-radius: var(--radius);
+	}
+
+	/* Verbindung zum vorherigen Knoten: Linie mit Pfeilspitze. */
+	.knoten + .knoten::before {
+		content: '';
+		position: absolute;
+		top: 2.1rem;
+		right: 100%;
+		width: var(--luecke);
+		height: 2px;
+		background: var(--fluss);
+	}
+
+	.knoten + .knoten::after {
+		content: '';
+		position: absolute;
+		top: calc(2.1rem - 4px);
+		right: calc(100% - 1px);
+		border-left: 7px solid var(--fluss);
+		border-block: 5px solid transparent;
+	}
+
+	.knoten--ergebnis {
+		background: var(--tinte);
+		border-color: var(--tinte);
+		color: var(--bg);
+	}
+
+	.nummer {
+		display: block;
+		margin-bottom: 0.9rem;
+		font-family: var(--schrift-mono);
+		font-size: 0.72rem;
+		font-weight: 500;
+		letter-spacing: 0.09em;
+		color: var(--akzent-text);
+	}
+
+	.knoten--ergebnis .nummer {
+		color: var(--akzent);
+	}
+
+	h3 {
+		font-size: 1.2rem;
+		margin-bottom: 0.35rem;
+	}
+
+	.knoten > p {
+		font-size: 0.925rem;
+		line-height: 1.45;
+		color: var(--tinte-2);
+	}
+
+	.knoten--ergebnis > p {
+		color: inherit;
+		opacity: 0.82;
+	}
+
+	/* Das Licht sitzt über dem Chip. */
+	.licht {
+		position: absolute;
+		left: 0;
+		right: 0;
+		bottom: calc(100% + 1.5rem);
+		display: flex;
+		gap: 0.7rem;
+		align-items: flex-start;
+		padding: 0.8rem 0.9rem;
+		border: 1px solid color-mix(in srgb, var(--akzent) 60%, var(--linie));
+		border-radius: var(--radius);
+		background: color-mix(in srgb, var(--akzent) 12%, var(--flaeche));
+	}
+
+	.licht::after {
+		content: '';
+		position: absolute;
+		left: 50%;
+		top: 100%;
+		width: 2px;
+		height: 1.5rem;
+		background: repeating-linear-gradient(var(--akzent) 0 4px, transparent 4px 8px);
+	}
+
+	.licht-zeichen {
+		flex: none;
+		width: 0.85rem;
+		height: 0.85rem;
+		margin-top: 0.25rem;
+		border-radius: 50%;
+		background: var(--akzent);
+		box-shadow: 0 0 0 4px color-mix(in srgb, var(--akzent) 28%, transparent);
+	}
+
+	.licht p {
+		font-size: 0.85rem;
+		line-height: 1.4;
+		color: var(--tinte-2);
+	}
+
+	.licht strong {
+		display: block;
+		font-size: 1rem;
+		font-weight: 600;
+		color: var(--tinte);
+	}
+
+	.steuerung {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 0.3rem 1rem;
+		align-items: baseline;
+		margin-top: var(--luecke);
+		padding: 0.9rem 1.1rem;
+		border: 1px dashed var(--linie-stark);
+		border-radius: var(--radius);
+		font-size: 0.95rem;
+		color: var(--tinte-2);
+	}
+
+	.steuerung span {
+		font-family: var(--schrift-mono);
+		font-size: 0.72rem;
+		font-weight: 500;
+		letter-spacing: 0.09em;
+		text-transform: uppercase;
+		color: var(--tinte);
+	}
+
+	@media (max-width: 62rem) {
+		.kette {
+			grid-template-columns: 1fr;
+			padding-top: 0;
+		}
+
+		.knoten {
+			display: grid;
+			grid-template-columns: 2.5rem 1fr;
+			column-gap: 0.5rem;
+			align-items: baseline;
+		}
+
+		.knoten > p,
+		.licht {
+			grid-column: 2;
+		}
+
+		.nummer {
+			margin-bottom: 0;
+		}
+
+		.knoten + .knoten::before {
+			top: auto;
+			bottom: 100%;
+			right: auto;
+			left: 2rem;
+			width: 2px;
+			height: var(--luecke);
+		}
+
+		.knoten + .knoten::after {
+			top: auto;
+			bottom: calc(100% - 1px);
+			right: auto;
+			left: calc(2rem - 4px);
+			border-left: 5px solid transparent;
+			border-right: 5px solid transparent;
+			border-top: 7px solid var(--fluss);
+			border-bottom: 0;
+		}
+
+		.licht {
+			position: static;
+			order: 4;
+			margin-top: 0.9rem;
+		}
+
+		.licht::after {
+			display: none;
+		}
+	}
+</style>

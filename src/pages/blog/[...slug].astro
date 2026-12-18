@@ -1,0 +1,204 @@
+---
+import { type CollectionEntry, getCollection, render } from 'astro:content';
+import Foto from '../../components/Foto.astro';
+import Titelbild from '../../components/Titelbild.astro';
+import Basis from '../../layouts/Basis.astro';
+import { formatDatum, pfad } from '../../lib/pfad';
+
+export async function getStaticPaths() {
+	const beitraege = (await getCollection('blog', ({ data }) => import.meta.env.DEV || !data.entwurf)).sort(
+		(a, b) => b.data.datum.valueOf() - a.data.datum.valueOf() || a.id.localeCompare(b.id),
+	);
+	return beitraege.map((beitrag, i) => ({
+		params: { slug: beitrag.id },
+		props: { beitrag, neuer: beitraege[i - 1], aelter: beitraege[i + 1] },
+	}));
+}
+
+interface Props {
+	beitrag: CollectionEntry<'blog'>;
+	neuer?: CollectionEntry<'blog'>;
+	aelter?: CollectionEntry<'blog'>;
+}
+
+const { beitrag, neuer, aelter } = Astro.props;
+const { titel, beschreibung, datum, aktualisiert, autor, themen, titelfoto, titelbild, titelbildAlt, entwurf } = beitrag.data;
+const { Content } = await render(beitrag);
+---
+
+<Basis titel={titel} beschreibung={beschreibung} art="article">
+	<article>
+		<header class="seitenkopf">
+			<div class="rahmen">
+				<p class="meta">
+					<a href={pfad('/blog/')}>Blog</a>
+					<span aria-hidden="true">/</span>
+					<time datetime={datum.toISOString().slice(0, 10)}>{formatDatum(datum)}</time>
+					<span aria-hidden="true">/</span>
+					<span>{autor}</span>
+					{entwurf && <span class="entwurf">Entwurf – nur lokal sichtbar</span>}
+				</p>
+				<h1>{titel}</h1>
+				<p class="vorspann">{beschreibung}</p>
+			</div>
+		</header>
+
+		<div class="rahmen">
+			<Titelbild titelfoto={titelfoto} titelbild={titelbild} titelbildAlt={titelbildAlt} sofort />
+		</div>
+
+		<div class="rahmen inhalt">
+			<div class="prosa">
+				<Content components={{ Foto }} />
+			</div>
+
+			<footer class="beitragsfuss">
+				{
+					aktualisiert && (
+						<p class="klein">
+							Zuletzt geändert am <time datetime={aktualisiert.toISOString().slice(0, 10)}>{formatDatum(aktualisiert)}</time>
+						</p>
+					)
+				}
+				{
+					themen.length > 0 && (
+						<ul class="themen" aria-label="Themen">
+							{themen.map((thema) => (
+								<li>{thema}</li>
+							))}
+						</ul>
+					)
+				}
+				<nav class="blaettern" aria-label="Weitere Beiträge">
+					{
+						aelter ? (
+							<a href={pfad(`/blog/${aelter.id}/`)}>
+								<span>← Älter</span>
+								<strong>{aelter.data.titel}</strong>
+							</a>
+						) : (
+							<span />
+						)
+					}
+					{
+						neuer && (
+							<a class="rechts" href={pfad(`/blog/${neuer.id}/`)}>
+								<span>Neuer →</span>
+								<strong>{neuer.data.titel}</strong>
+							</a>
+						)
+					}
+				</nav>
+			</footer>
+		</div>
+	</article>
+</Basis>
+
+<style>
+	.seitenkopf h1 {
+		max-width: 20ch;
+	}
+
+	.meta {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 0.4rem 0.6em;
+		align-items: center;
+		margin-bottom: 1.25rem;
+		font-family: var(--schrift-mono);
+		font-size: 0.75rem;
+		font-weight: 500;
+		letter-spacing: 0.08em;
+		text-transform: uppercase;
+		color: var(--tinte-2);
+	}
+
+	.meta a {
+		text-decoration: none;
+		color: var(--akzent-text);
+	}
+
+	.meta a:hover {
+		text-decoration: underline;
+	}
+
+	.entwurf {
+		margin-left: 0.5rem;
+		padding: 0.2em 0.7em;
+		border-radius: 999px;
+		background: var(--fluss);
+		color: var(--tiefsee);
+	}
+
+	.inhalt {
+		padding-block: clamp(2.5rem, 6vw, 4.5rem) var(--abstand-abschnitt);
+	}
+
+	.prosa {
+		margin-inline: auto;
+	}
+
+	.beitragsfuss {
+		max-width: var(--breite-text);
+		margin: clamp(2.5rem, 6vw, 4rem) auto 0;
+		display: grid;
+		gap: 1.5rem;
+	}
+
+	.themen {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 0.4rem;
+		margin: 0;
+		padding: 0;
+		list-style: none;
+	}
+
+	.themen li {
+		padding: 0.2em 0.7em;
+		border: 1px solid var(--linie-stark);
+		border-radius: 999px;
+		font-family: var(--schrift-mono);
+		font-size: 0.7rem;
+		letter-spacing: 0.05em;
+		color: var(--tinte-2);
+	}
+
+	.blaettern {
+		display: grid;
+		grid-template-columns: 1fr 1fr;
+		gap: 1.5rem;
+		padding-top: 1.5rem;
+		border-top: 1.5px solid var(--tinte);
+	}
+
+	.blaettern a {
+		display: grid;
+		gap: 0.3rem;
+		text-decoration: none;
+	}
+
+	.blaettern a.rechts {
+		text-align: right;
+	}
+
+	.blaettern span {
+		font-family: var(--schrift-mono);
+		font-size: 0.72rem;
+		letter-spacing: 0.09em;
+		text-transform: uppercase;
+		color: var(--tinte-2);
+	}
+
+	.blaettern strong {
+		font-weight: 500;
+		line-height: 1.25;
+	}
+
+	.blaettern a:hover strong {
+		text-decoration: underline;
+		text-decoration-color: var(--akzent);
+		text-decoration-thickness: 2px;
+		text-underline-offset: 0.2em;
+	}
+</style>

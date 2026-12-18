@@ -1,0 +1,100 @@
+---
+import Basis from '../layouts/Basis.astro';
+import { SEITE } from '../site.config';
+
+const telefonLink = SEITE.telefon.replace(/[^+\d]/g, '');
+---
+
+<Basis titel="Kontakt" beschreibung="Kontakt zu Phycoflux in Hannover: per E-Mail, Telefon oder Post.">
+	<header class="seitenkopf">
+		<div class="rahmen">
+			<p class="etikett">Kontakt</p>
+			<h1>Kontakt</h1>
+			<p class="vorspann">
+				Fragen zum Vorhaben oder Interesse an einem Austausch? Am schnellsten erreichen Sie uns per E-Mail.
+			</p>
+		</div>
+	</header>
+
+	<section class="abschnitt abschnitt--eng">
+		<div class="rahmen">
+			<div class="wege">
+				<div class="weg">
+					<h2>E-Mail</h2>
+					<a class="gross" href={`mailto:${SEITE.email}`}>{SEITE.email}</a>
+				</div>
+				{
+					SEITE.telefon && (
+						<div class="weg">
+							<h2>Telefon</h2>
+							<a class="gross" href={`tel:${telefonLink}`}>
+								{SEITE.telefon}
+							</a>
+						</div>
+					)
+				}
+				<div class="weg">
+					<h2>Anschrift</h2>
+					<address>
+						{SEITE.name}<br />
+						{SEITE.adresse.strasse}<br />
+						{`${SEITE.adresse.plz} ${SEITE.adresse.ort}`}
+					</address>
+				</div>
+			</div>
+		</div>
+	</section>
+</Basis>
+
+<style>
+	.wege {
+		display: grid;
+		grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr));
+		gap: 0;
+		border-top: 1.5px solid var(--tinte);
+	}
+
+	.weg {
+		padding: 1.75rem 1.5rem 2.25rem 0;
+	}
+
+	.weg + .weg {
+		padding-left: 1.5rem;
+		border-left: 1px solid var(--linie);
+	}
+
+	h2 {
+		margin-bottom: 0.9rem;
+		font-family: var(--schrift-mono);
+		font-size: 0.72rem;
+		font-weight: 500;
+		letter-spacing: 0.09em;
+		text-transform: uppercase;
+		color: var(--tinte-2);
+	}
+
+	.gross,
+	address {
+		font-size: clamp(1.2rem, 2vw, 1.45rem);
+		font-weight: 500;
+		font-style: normal;
+		line-height: 1.3;
+		letter-spacing: -0.01em;
+	}
+
+	.gross {
+		overflow-wrap: anywhere;
+	}
+
+	@media (max-width: 54rem) {
+		.weg,
+		.weg + .weg {
+			padding: 1.5rem 0 1.75rem;
+			border-left: 0;
+		}
+
+		.weg + .weg {
+			border-top: 1px solid var(--linie);
+		}
+	}
+</style>

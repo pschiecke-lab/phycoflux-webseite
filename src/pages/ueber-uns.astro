@@ -1,0 +1,171 @@
+---
+import Foto from '../components/Foto.astro';
+import Logo from '../components/Logo.astro';
+import Basis from '../layouts/Basis.astro';
+import { pfad } from '../lib/pfad';
+import { TEAM } from '../site.config';
+---
+
+<Basis
+	titel="Über uns"
+	beschreibung="Phycoflux sind Philipp und Timo aus Hannover – zwei Pflanzenbiotechnologen, die an einem Forschungsvorhaben zur Einzelzellanalyse von Mikroalgen arbeiten."
+>
+	<header class="seitenkopf">
+		<div class="rahmen">
+			<p class="etikett">Über uns</p>
+			<h1>Wer hinter <span class="leicht">Phycoflux steht</span></h1>
+			<p class="vorspann">
+				Phycoflux sind Philipp und Timo aus Hannover. Wir arbeiten gemeinsam an einem Forschungsvorhaben zur
+				Einzelzellanalyse von Mikroalgen.
+			</p>
+		</div>
+	</header>
+
+	<section class="abschnitt abschnitt--eng">
+		<div class="rahmen personen">
+			{
+				TEAM.map((person) => (
+					<article class="person">
+						<Foto id={person.foto} sizes="(min-width: 56rem) 14rem, 60vw" knapp />
+						<div>
+							<h2>{person.name}</h2>
+							<p class="abschluss">{person.abschluss}</p>
+						</div>
+					</article>
+				))
+			}
+		</div>
+	</section>
+
+	<section class="abschnitt abschnitt--eng">
+		<div class="rahmen zweispaltig">
+			<div class="mit-foto">
+				<h2>Hintergrund</h2>
+				<Foto id="team-labor" sizes="(min-width: 56rem) 26rem, 100vw" />
+			</div>
+			<div class="prosa">
+				<p>
+					Wir haben beide einen Master in Pflanzenbiotechnologie. Bevor es Phycoflux gab, hatten wir beide Audiofirmen.
+				</p>
+				<p>
+					Elektronik, Mechanik und Software für das Vorhaben entwickeln wir selbst. Das hält die Wege kurz: Was ein Versuch
+					an Änderungen verlangt, können wir direkt umsetzen.
+				</p>
+				<p>
+					Mehr zur Fragestellung und zum Vorgehen steht unter <a href={pfad('/vorhaben/')}>Vorhaben</a>.
+				</p>
+			</div>
+		</div>
+	</section>
+
+	<section class="abschnitt abschnitt--linie">
+		<div class="rahmen name">
+			<div class="name-zeichen" aria-hidden="true"><Logo form="bildmarke" /></div>
+			<div>
+				<p class="etikett">Der Name</p>
+				<h2>Alge <span class="leicht">und Fluss</span></h2>
+				<div class="name-text">
+					<p>
+						<em>Phyco</em> kommt von φῦκος, dem griechischen Wort für Alge. <em>Flux</em> heißt Fluss – gemeint sind der
+						Photonenfluss des Lichts und der Durchfluss im Chip.
+					</p>
+					<p>
+						Beides steckt im Zeichen: Φ ist der Anfangsbuchstabe von φῦκος und zugleich das Formelzeichen für den Fluss.
+					</p>
+				</div>
+				<a class="weiter" href={pfad('/kontakt/')}>Kontakt aufnehmen <span class="pfeil" aria-hidden="true">→</span></a>
+			</div>
+		</div>
+	</section>
+</Basis>
+
+<style>
+	.seitenkopf h1 {
+		max-width: 18ch;
+	}
+
+	.personen {
+		display: grid;
+		grid-template-columns: repeat(2, minmax(0, 27rem));
+		gap: 2.5rem clamp(1.5rem, 5vw, 4rem);
+	}
+
+	.person {
+		display: grid;
+		grid-template-columns: minmax(0, 11rem) 1fr;
+		gap: 1.5rem;
+		align-items: end;
+	}
+
+	.person h2 {
+		font-size: clamp(1.6rem, 2.6vw, 2rem);
+	}
+
+	.abschluss {
+		margin-top: 0.5rem;
+		font-family: var(--schrift-mono);
+		font-size: 0.75rem;
+		font-weight: 500;
+		letter-spacing: 0.07em;
+		text-transform: uppercase;
+		color: var(--akzent-text);
+	}
+
+	.zweispaltig {
+		display: grid;
+		grid-template-columns: minmax(0, 1fr) minmax(0, 1.6fr);
+		gap: 1.5rem clamp(2rem, 6vw, 5rem);
+		align-items: start;
+	}
+
+	.zweispaltig h2 {
+		font-size: clamp(1.6rem, 2.8vw, 2.2rem);
+	}
+
+	.mit-foto {
+		display: grid;
+		gap: 1.5rem;
+	}
+
+	.name {
+		display: grid;
+		grid-template-columns: minmax(0, 11rem) 1fr;
+		gap: 2rem clamp(2rem, 6vw, 5rem);
+		align-items: center;
+	}
+
+	.name-zeichen :global(svg) {
+		width: 100%;
+		max-width: 8.5rem;
+		height: auto;
+	}
+
+	.name h2 {
+		font-size: clamp(1.6rem, 2.8vw, 2.2rem);
+	}
+
+	.name-text {
+		display: grid;
+		gap: 1rem;
+		max-width: 38rem;
+		margin-block: 1.25rem 1.75rem;
+		color: var(--tinte-2);
+	}
+
+	@media (max-width: 56rem) {
+		.zweispaltig {
+			grid-template-columns: 1fr;
+		}
+	}
+
+	@media (max-width: 40rem) {
+		.personen,
+		.name {
+			grid-template-columns: 1fr;
+		}
+
+		.name-zeichen :global(svg) {
+			max-width: 5rem;
+		}
+	}
+</style>

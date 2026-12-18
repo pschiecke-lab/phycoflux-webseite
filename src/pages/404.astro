@@ -1,0 +1,28 @@
+---
+import Basis from '../layouts/Basis.astro';
+import { pfad } from '../lib/pfad';
+---
+
+<Basis titel="Seite nicht gefunden" beschreibung="Diese Seite gibt es nicht.">
+	<section class="seitenkopf">
+		<div class="rahmen">
+			<p class="etikett">Fehler 404</p>
+			<h1>Seite nicht gefunden</h1>
+			<p class="vorspann">Die aufgerufene Seite gibt es nicht oder nicht mehr.</p>
+			<div class="knopfreihe">
+				<a class="knopf" href={pfad('/')}>Zur Startseite</a>
+				<a class="knopf knopf--zweit" href={pfad('/vorhaben/')}>Zum Vorhaben</a>
+			</div>
+		</div>
+	</section>
+</Basis>
+
+<style>
+	.seitenkopf {
+		padding-bottom: var(--abstand-abschnitt);
+	}
+
+	.knopfreihe {
+		margin-top: 2.25rem;
+	}
+</style>

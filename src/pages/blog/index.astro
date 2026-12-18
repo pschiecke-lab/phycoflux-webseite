@@ -1,0 +1,45 @@
+---
+import { getCollection } from 'astro:content';
+import BeitragZeile from '../../components/BeitragZeile.astro';
+import Basis from '../../layouts/Basis.astro';
+import { pfad } from '../../lib/pfad';
+
+const beitraege = (await getCollection('blog', ({ data }) => import.meta.env.DEV || !data.entwurf)).sort(
+	(a, b) => b.data.datum.valueOf() - a.data.datum.valueOf() || a.id.localeCompare(b.id),
+);
+---
+
+<Basis titel="Blog" beschreibung="Aktuelles aus dem Forschungsvorhaben von Phycoflux.">
+	<header class="seitenkopf">
+		<div class="rahmen">
+			<p class="etikett">Blog</p>
+			<h1>Aktuelles <span class="leicht">aus dem Vorhaben</span></h1>
+			<p class="vorspann">
+				In unregelmäßigen Abständen berichten wir hier über den Fortgang der Arbeit. Auch als
+				<a href={pfad('/rss.xml')}>RSS-Feed</a>.
+			</p>
+		</div>
+	</header>
+
+	<section class="abschnitt abschnitt--eng">
+		<div class="rahmen">
+			{
+				beitraege.length > 0 ? (
+					<div class="liste">
+						{beitraege.map((beitrag) => (
+							<BeitragZeile beitrag={beitrag} ebene={2} />
+						))}
+					</div>
+				) : (
+					<p>Hier erscheinen bald die ersten Beiträge.</p>
+				)
+			}
+		</div>
+	</section>
+</Basis>
+
+<style>
+	.liste {
+		border-bottom: 1px solid var(--linie);
+	}
+</style>
