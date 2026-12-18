@@ -9,7 +9,8 @@ import { defineConfig, fontProviders } from 'astro/config';
 // Lokal und auf der eigenen Domain: https://phycoflux.com und "/".
 // Auf GitHub Pages setzt der Workflow (.github/workflows/deploy.yml) beide Werte selbst,
 // z. B. https://<konto>.github.io und "/<repository>".
-const site = process.env.SITE_URL || 'https://phycoflux.com';
+// Immer https: Bis das Zertifikat für die eigene Domain ausgestellt ist, meldet GitHub Pages die Adresse noch mit http.
+const site = (process.env.SITE_URL || 'https://phycoflux.com').replace(/^http:/, 'https:');
 const unterpfad = (process.env.BASE_PATH || '').replace(/^\/+|\/+$/g, '');
 const base = unterpfad ? `/${unterpfad}` : '/';
 
