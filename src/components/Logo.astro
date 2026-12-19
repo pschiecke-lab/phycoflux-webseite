@@ -1,9 +1,9 @@
 ---
-import { ACHSE, FLUX, PHYCO, SICHEL } from '../data/logo';
+import { ACHSE, CHLOROPHYLL, FLUX, LOGO_FELD, MARKE_LAGE, PHYCO, SCHRIFT_LAGE, SICHEL } from '../data/logo';
 
-// Phycoflux-Logo, einfarbig. Die Pfade stammen unverändert aus
-// „phycoflux-logo-einfarbig-dunkel.svg“; statt einer festen Farbe nimmt das Logo
-// die Schriftfarbe seiner Umgebung an (dunkel auf hell, hell auf dunkel).
+// Phycoflux-Primärlogo, zweifarbig. Die Pfade stammen unverändert aus
+// „phycoflux-logo.svg“. Achse und Schriftzug nehmen die Schriftfarbe ihrer
+// Umgebung an (dunkel auf hell, hell auf dunkel); die Sichel bleibt chlorophyllgrün.
 interface Props {
 	/** 'logo' = Bildmarke mit Schriftzug, 'bildmarke' = nur das Φ. */
 	form?: 'logo' | 'bildmarke';
@@ -11,29 +11,22 @@ interface Props {
 }
 
 const { form = 'logo', class: klasse } = Astro.props;
-
+const feld = `${LOGO_FELD.x} ${LOGO_FELD.y} ${LOGO_FELD.breite} ${LOGO_FELD.hoehe}`;
 ---
 
 {
 	form === 'bildmarke' ? (
 		<svg class={klasse} xmlns="http://www.w3.org/2000/svg" viewBox="30 8 146 184" fill="currentColor" aria-hidden="true">
 			<path d={ACHSE} />
-			<path d={SICHEL} />
+			<path d={SICHEL} fill={CHLOROPHYLL} />
 		</svg>
 	) : (
-		<svg
-			class={klasse}
-			xmlns="http://www.w3.org/2000/svg"
-			viewBox="-6 -100.19 570.29 152.07"
-			fill="currentColor"
-			role="img"
-			aria-label="Phycoflux"
-		>
-			<g transform="translate(-29.57 -101.97) scale(0.77817)">
+		<svg class={klasse} xmlns="http://www.w3.org/2000/svg" viewBox={feld} fill="currentColor" role="img" aria-label="Phycoflux">
+			<g transform={MARKE_LAGE}>
 				<path d={ACHSE} />
-				<path d={SICHEL} />
+				<path d={SICHEL} fill={CHLOROPHYLL} />
 			</g>
-			<g transform="translate(124.69 0)">
+			<g transform={SCHRIFT_LAGE}>
 				<path d={PHYCO} />
 				<path d={FLUX} />
 			</g>
