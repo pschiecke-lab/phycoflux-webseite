@@ -3,6 +3,7 @@ import { getCollection } from 'astro:content';
 import BeitragZeile from '../components/BeitragZeile.astro';
 import Foto from '../components/Foto.astro';
 import HeroGrafik from '../components/HeroGrafik.astro';
+import HeroZellen from '../components/HeroZellen.astro';
 import Basis from '../layouts/Basis.astro';
 import { pfad } from '../lib/pfad';
 import { SEITE } from '../site.config';
@@ -10,6 +11,10 @@ import { SEITE } from '../site.config';
 const beitraege = (await getCollection('blog', ({ data }) => import.meta.env.DEV || !data.entwurf))
 	.sort((a, b) => b.data.datum.valueOf() - a.data.datum.valueOf() || a.id.localeCompare(b.id))
 	.slice(0, 3);
+
+// Hintergrund des Seitenkopfs: 'raster' (Millimeterpapier) oder 'zellen' (treibende Chlorella-Zellen).
+// Zum Vergleichen lässt sich der Wert in der Adresse überschreiben: ?hintergrund=raster oder ?hintergrund=zellen
+const hintergrund: 'raster' | 'zellen' = 'zellen';
 
 const arbeitsfelder = [
 	{
@@ -33,7 +38,14 @@ const arbeitsfelder = [
 
 <Basis>
 	<!-- Seitenkopf -->
-	<section class="hero">
+	<section class="hero" data-hintergrund={hintergrund}>
+		<HeroZellen />
+		<script is:inline>
+			{
+				const wahl = new URLSearchParams(location.search).get('hintergrund');
+				if (wahl === 'raster' || wahl === 'zellen') document.currentScript.parentElement.dataset.hintergrund = wahl;
+			}
+		</script>
 		<div class="rahmen hero-innen">
 			<div class="hero-text">
 				<p class="etikett">Forschungsvorhaben</p>
@@ -170,8 +182,13 @@ const arbeitsfelder = [
 		padding-block: clamp(3rem, 7vw, 6rem) clamp(3rem, 7vw, 5.5rem);
 	}
 
+	/* Die treibenden Zellen sind nur beim Hintergrund „zellen“ zu sehen. */
+	.hero:not([data-hintergrund='zellen']) :global(.schwarm) {
+		display: none;
+	}
+
 	/* Feines Raster wie auf Millimeterpapier, läuft nach unten aus. */
-	.hero::before {
+	.hero[data-hintergrund='raster']::before {
 		content: '';
 		position: absolute;
 		inset: 0;

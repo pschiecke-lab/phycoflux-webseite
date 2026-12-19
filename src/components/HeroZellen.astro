@@ -1,0 +1,167 @@
+---
+// Chlorella-Zellen, die langsam durch den Seitenkopf treiben. Reine Dekoration hinter Text und Grafik.
+//
+// x, y       Startort in Prozent der Fläche
+// groesse    Durchmesser in Pixeln
+// dauer      Sekunden für eine Querung von links nach rechts – große (nahe) Zellen sind schneller
+// hub, takt  Auf und Ab: Ausschlag in Pixeln und Sekunden je Richtung
+// deckkraft  0 bis 1
+// teilung    Mutterzelle mit vier Tochterzellen statt einer Einzelzelle
+const zellen = [
+	{ x: 4, y: 62, groesse: 22, dauer: 190, hub: 10, takt: 8, deckkraft: 0.3 },
+	{ x: 14, y: 12, groesse: 30, dauer: 150, hub: 14, takt: 10, deckkraft: 0.34 },
+	{ x: 27, y: 84, groesse: 44, dauer: 115, hub: 18, takt: 11, deckkraft: 0.3, teilung: true },
+	{ x: 38, y: 6, groesse: 18, dauer: 210, hub: 8, takt: 7, deckkraft: 0.36 },
+	{ x: 47, y: 46, groesse: 26, dauer: 170, hub: 12, takt: 9, deckkraft: 0.3 },
+	{ x: 55, y: 90, groesse: 20, dauer: 200, hub: 9, takt: 8, deckkraft: 0.34 },
+	{ x: 63, y: 10, groesse: 50, dauer: 105, hub: 20, takt: 12, deckkraft: 0.26 },
+	{ x: 72, y: 78, groesse: 28, dauer: 160, hub: 13, takt: 10, deckkraft: 0.32 },
+	{ x: 81, y: 30, groesse: 16, dauer: 220, hub: 7, takt: 7, deckkraft: 0.38 },
+	{ x: 88, y: 92, groesse: 40, dauer: 125, hub: 16, takt: 11, deckkraft: 0.28, teilung: true },
+	{ x: 95, y: 14, groesse: 24, dauer: 180, hub: 11, takt: 9, deckkraft: 0.32 },
+	{ x: 99, y: 56, groesse: 34, dauer: 140, hub: 15, takt: 10, deckkraft: 0.28 },
+];
+
+// Die Bahn reicht von knapp links außerhalb bis knapp rechts außerhalb der Fläche.
+const VON = -12;
+const BIS = 112;
+
+/** Negativer Start: Die Zelle ist beim Laden schon an ihrem Startort unterwegs. */
+const vorlauf = (x: number, dauer: number) => (-((x - VON) / (BIS - VON)) * dauer).toFixed(1);
+---
+
+<div class="schwarm" aria-hidden="true">
+	{
+		zellen.map((zelle, i) => (
+			<span
+				class="bahn"
+				style={`--x:${zelle.x};top:${zelle.y}%;opacity:${zelle.deckkraft};--dauer:${zelle.dauer}s;--start:${vorlauf(zelle.x, zelle.dauer)}s`}
+			>
+				<span class="wippe" style={`--hub:${zelle.hub}px;--takt:${zelle.takt}s;--versatz:${(-((i * 2.3) % zelle.takt)).toFixed(1)}s`}>
+					<svg
+						class="alge"
+						viewBox="-24 -24 48 48"
+						width={zelle.groesse}
+						height={zelle.groesse}
+						style={`--drehung:${Math.round(zelle.dauer * 0.6)}s`}
+					>
+						{zelle.teilung ? (
+							<>
+								<circle class="huelle" r="21.5" />
+								<circle class="koerper" cx="-8.6" cy="-8.6" r="7.6" />
+								<circle class="koerper" cx="8.6" cy="-8.6" r="7.6" />
+								<circle class="koerper" cx="-8.6" cy="8.6" r="7.6" />
+								<circle class="koerper" cx="8.6" cy="8.6" r="7.6" />
+							</>
+						) : (
+							<>
+								<circle class="koerper" r="20" />
+								<circle class="chloroplast" r="10.5" />
+								<circle class="glanz" cx="-8" cy="-8" r="4.5" />
+							</>
+						)}
+					</svg>
+				</span>
+			</span>
+		))
+	}
+</div>
+
+<style>
+	.schwarm {
+		position: absolute;
+		inset: 0;
+		overflow: hidden;
+		pointer-events: none;
+		/* Rund um die Grafik am deutlichsten, hinter dem Text kaum zu sehen. */
+		mask-image: radial-gradient(ellipse 80% 100% at 72% 42%, #000 22%, transparent 80%);
+		-webkit-mask-image: radial-gradient(ellipse 80% 100% at 72% 42%, #000 22%, transparent 80%);
+	}
+
+	.bahn {
+		position: absolute;
+		left: 0;
+		/* Ruhelage – gilt, wenn keine Bewegung läuft. */
+		transform: translateX(calc(var(--x) * 1vw));
+		animation: treiben var(--dauer) var(--start) linear infinite;
+	}
+
+	.wippe {
+		display: block;
+		animation: wippen var(--takt) var(--versatz) ease-in-out infinite alternate;
+	}
+
+	.alge {
+		display: block;
+		overflow: visible;
+		animation: rollen var(--drehung) linear infinite;
+	}
+
+	.koerper {
+		fill: color-mix(in srgb, var(--akzent) 55%, var(--bg));
+		stroke: color-mix(in srgb, var(--akzent) 60%, var(--tiefsee));
+		stroke-width: 1.4;
+	}
+
+	/* Becherförmiger Chloroplast: ein Ring mit Öffnung. */
+	.chloroplast {
+		fill: none;
+		stroke: var(--akzent);
+		stroke-width: 9;
+		stroke-dasharray: 50 16;
+		stroke-linecap: round;
+	}
+
+	.glanz {
+		fill: #fff;
+		opacity: 0.35;
+	}
+
+	.huelle {
+		fill: color-mix(in srgb, var(--akzent) 20%, transparent);
+		stroke: var(--akzent);
+		stroke-width: 1.4;
+	}
+
+	@keyframes treiben {
+		from {
+			transform: translateX(-12vw);
+		}
+		to {
+			transform: translateX(112vw);
+		}
+	}
+
+	@keyframes wippen {
+		from {
+			transform: translateY(calc(var(--hub) * -1));
+		}
+		to {
+			transform: translateY(var(--hub));
+		}
+	}
+
+	@keyframes rollen {
+		to {
+			transform: rotate(360deg);
+		}
+	}
+
+	/* Schmale Bildschirme: Der Text liegt über die ganze Breite – die Zellen treten zurück. */
+	@media (max-width: 62rem) {
+		.schwarm {
+			opacity: 0.6;
+			mask-image: radial-gradient(ellipse 110% 60% at 50% 74%, #000 25%, transparent 85%);
+			-webkit-mask-image: radial-gradient(ellipse 110% 60% at 50% 74%, #000 25%, transparent 85%);
+		}
+	}
+
+	/* Ohne Bewegung: Die Zellen stehen an ihrem Startort. */
+	@media (prefers-reduced-motion: reduce) {
+		.bahn,
+		.wippe,
+		.alge {
+			animation: none;
+		}
+	}
+</style>
