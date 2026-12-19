@@ -304,7 +304,8 @@ const kammern = [
 		stroke-linecap: round;
 		stroke-dasharray: 1;
 		stroke-dashoffset: 1;
-		animation: zeichnen 2.4s 0.3s ease-out forwards;
+		/* Alle 10 Sekunden neu: zeichnen, stehen bleiben, wegwischen. */
+		animation: zeichnen 10s 0.3s infinite;
 	}
 
 	.kurve--1 {
@@ -326,10 +327,13 @@ const kammern = [
 		animation-delay: 0.7s;
 	}
 
+	/* Der Endpunkt erscheint, wenn die oberste Kurve ihn erreicht, und verschwindet mit ihr. */
 	.punkt {
 		fill: var(--akzent);
 		stroke: var(--bg);
 		stroke-width: 2;
+		opacity: 0;
+		animation: aufleuchten 10s 0.3s infinite;
 	}
 
 	@keyframes stroemen {
@@ -353,9 +357,48 @@ const kammern = [
 		}
 	}
 
+	/* Versatz 1 und -1 sind beide unsichtbar – der Neustart des Durchlaufs fällt deshalb nicht auf. */
 	@keyframes zeichnen {
-		to {
+		0% {
+			stroke-dashoffset: 1;
+			animation-timing-function: ease-out;
+		}
+		24% {
 			stroke-dashoffset: 0;
+		}
+		92% {
+			stroke-dashoffset: 0;
+			animation-timing-function: ease-in;
+		}
+		100% {
+			stroke-dashoffset: -1;
+		}
+	}
+
+	@keyframes aufleuchten {
+		0%,
+		20% {
+			opacity: 0;
+		}
+		24%,
+		97% {
+			opacity: 1;
+		}
+		100% {
+			opacity: 0;
+		}
+	}
+
+	/* Ohne Bewegung: Kurven und Endpunkt stehen fertig da. */
+	@media (prefers-reduced-motion: reduce) {
+		.kurve {
+			animation: none;
+			stroke-dashoffset: 0;
+		}
+
+		.punkt {
+			animation: none;
+			opacity: 1;
 		}
 	}
 </style>
