@@ -78,4 +78,6 @@ Solange die Seite unter `…github.io` läuft, ist sie für Suchmaschinen gesper
 
 ## Logo
 
-Die Seite verwendet das einfarbige Logo. Die Pfade liegen in `src/data/logo.ts`; `src/components/Logo.astro` zeichnet daraus das Logo in der jeweiligen Schriftfarbe. Favicon, App-Symbol und Vorschaubild entstehen mit `npm run marke`.
+Die Seite verwendet das Primärlogo in Farbe: Φ aus Achse und Linsenbogen, links eine chlorophyllgrüne Sichel. Die Pfade liegen in `src/data/logo.ts`; `src/components/Logo.astro` zeichnet daraus das Logo – Achse und Schriftzug in der jeweiligen Schriftfarbe, die Sichel immer in Grün. Favicon, App-Symbol und Vorschaubild entstehen mit `npm run marke`.
+
+Die Seite hat zwei Akzentfarben aus der Logo-Palette (`src/styles/global.css`): Grün markiert (Etiketten, Nummern, aktive Seite), Türkis führt weiter (Links, Pfeile, Fokus).

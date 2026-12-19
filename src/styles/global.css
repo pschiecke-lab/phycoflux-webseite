@@ -1,6 +1,9 @@
 /* ------------------------------------------------------------------
    Phycoflux – Grundgestaltung
    Farben aus dem Logo-Projekt: Tiefsee, Chlorophyll, Strömung, Nebel.
+   Zwei Akzente aus der Logo-Palette:
+   Grün (--akzent) markiert – Etiketten, Nummern, Auswahl, aktive Seite.
+   Türkis (--fluss) führt weiter – Links, Pfeile, Fokus.
    Schrift: Outfit (Überschriften, Bedienelemente), Source Serif 4 (Lesetext),
    IBM Plex Mono (Messwerte, Etiketten).
 ------------------------------------------------------------------- */
@@ -23,6 +26,7 @@
 	--akzent-text: #12784a;
 	--auf-akzent: var(--tiefsee);
 	--fluss: var(--stroemung);
+	--fluss-text: #087382;
 
 	--schrift-kopf: var(--font-outfit), system-ui, sans-serif;
 	--schrift-text: var(--font-source-serif), Georgia, serif;
@@ -48,6 +52,7 @@
 		--linie: rgba(243, 251, 247, 0.13);
 		--linie-stark: rgba(243, 251, 247, 0.32);
 		--akzent-text: #5fe09b;
+		--fluss-text: #5fd6e6;
 	}
 }
 
@@ -62,6 +67,7 @@
 	--linie: rgba(243, 251, 247, 0.14);
 	--linie-stark: rgba(243, 251, 247, 0.34);
 	--akzent-text: #5fe09b;
+	--fluss-text: #5fd6e6;
 	background: var(--bg);
 	color: var(--tinte);
 }
@@ -146,7 +152,7 @@ p {
 
 a {
 	color: inherit;
-	text-decoration-color: var(--akzent);
+	text-decoration-color: var(--fluss);
 	text-decoration-thickness: 2px;
 	text-underline-offset: 0.2em;
 }
@@ -211,11 +217,12 @@ hr {
 	color: var(--tinte-2);
 }
 
+/* Zweifarbiger Strich aus den beiden Akzentfarben. */
 .etikett::before {
 	content: '';
-	width: 1.6em;
+	width: 2em;
 	height: 2px;
-	background: var(--akzent);
+	background: linear-gradient(90deg, var(--akzent) 50%, var(--fluss) 50%);
 }
 
 .vorspann {
@@ -294,6 +301,10 @@ hr {
 	transform: translateX(3px);
 }
 
+.weiter .pfeil {
+	color: var(--fluss-text);
+}
+
 /* Textlink mit Pfeil. */
 .weiter {
 	display: inline-flex;
@@ -301,7 +312,7 @@ hr {
 	gap: 0.5em;
 	font-weight: 500;
 	text-decoration: none;
-	border-bottom: 2px solid var(--akzent);
+	border-bottom: 2px solid var(--fluss);
 	padding-bottom: 0.1em;
 }
 
@@ -391,7 +402,7 @@ hr {
 }
 
 .prosa a:hover {
-	background: color-mix(in srgb, var(--akzent) 22%, transparent);
+	background: color-mix(in srgb, var(--fluss) 22%, transparent);
 }
 
 .prosa ul,
