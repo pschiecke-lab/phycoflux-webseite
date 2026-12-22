@@ -25,3 +25,6 @@ pnpm-debug.log*
 
 # Arbeitsmaterial, wird nicht veröffentlicht
 material/
+
+# Originaldateien des BSFZ-Siegels (Druckfassungen), auf der Seite liegt nur die SVG-Datei
+BSFZ-Siegel_2026/

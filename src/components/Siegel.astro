@@ -1,0 +1,72 @@
+---
+// BSFZ-Siegel nach dem „Leitfaden zur Nutzung des BSFZ-Siegels“ (Stand September 2025):
+// Datei unverändert lassen, Schutzraum in Ringbreite freihalten (hier weiße Fläche, auch im Dunkelmodus),
+// Schrift in der Mitte muss lesbar bleiben, das Siegel verlinkt auf die unten stehende Seite der BSFZ.
+// Nicht mit „Gefördert durch: Bundesministerium …“ ergänzen. Die Jahreszahl ist das Jahr der Erteilung.
+import siegel from '../assets/siegel/bsfz-siegel-2026.svg';
+
+const ziel = 'https://www.bescheinigung-forschungszulage.de/forschung-und-entwicklung-im-rampenlicht';
+---
+
+<div class="siegel">
+	<a href={ziel}>
+		<img
+			src={siegel.src}
+			width="1000"
+			height="1000"
+			loading="lazy"
+			decoding="async"
+			alt="BSFZ-Siegel 2026 für Forschung und Entwicklung – zur Bescheinigungsstelle Forschungszulage"
+		/>
+	</a>
+	<p>
+		Das BSFZ-Siegel bescheinigt Unternehmen, die mindestens einen positiven Bescheid durch die Bescheinigungsstelle
+		Forschungszulage (BSFZ) erhalten haben, ihre FuE-Tätigkeit.
+	</p>
+</div>
+
+<style>
+	.siegel {
+		display: grid;
+		grid-template-columns: 11.5rem minmax(0, 1fr);
+		gap: 1.75rem;
+		align-items: center;
+		margin-top: 2.25rem;
+	}
+
+	.siegel a {
+		display: block;
+		overflow: hidden;
+		aspect-ratio: 1;
+		background: #fff;
+		border: 1px solid var(--linie);
+		border-radius: 0.5rem;
+	}
+
+	/* Die Datei hat rundum mehr Weißraum als der Schutzraum verlangt; der Überstand wird ausgeblendet. */
+	.siegel img {
+		display: block;
+		width: 122%;
+		max-width: none;
+		height: auto;
+		margin: -11%;
+	}
+
+	.siegel p {
+		margin: 0;
+		max-width: 26rem;
+		font-size: 0.975rem;
+		color: var(--tinte-2);
+	}
+
+	@media (max-width: 34rem) {
+		.siegel {
+			grid-template-columns: 1fr;
+			gap: 1.25rem;
+		}
+
+		.siegel a {
+			width: 11.5rem;
+		}
+	}
+</style>

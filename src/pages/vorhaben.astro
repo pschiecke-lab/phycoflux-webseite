@@ -1,6 +1,7 @@
 ---
 import Ablauf from '../components/Ablauf.astro';
 import Foto from '../components/Foto.astro';
+import Siegel from '../components/Siegel.astro';
 import Teilung from '../components/Teilung.astro';
 import Basis from '../layouts/Basis.astro';
 import { pfad } from '../lib/pfad';
@@ -144,6 +145,7 @@ const arbeitsfelder: { titel: string; text: string; einblick?: { titel: string; 
 					Das Vorhaben läuft. Derzeit bauen wir die Plattform auf und nehmen ihre Komponenten nacheinander in Betrieb. Über
 					den Fortgang berichten wir im <a href={pfad('/blog/')}>Blog</a>.
 				</p>
+				<Siegel />
 			</div>
 		</div>
 	</section>
