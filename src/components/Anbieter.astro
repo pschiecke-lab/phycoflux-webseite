@@ -2,38 +2,31 @@
 // Wer die Seite anbietet: beide Personen mit Namen und Anschrift, für Impressum und Datenschutz.
 import { RECHT, SEITE } from '../site.config';
 
-const vollstaendig = RECHT.anbieter.every((person) => person.nachname && person.strasse);
+interface Props {
+	/** Umsatzsteuer- oder Wirtschafts-ID mit anzeigen (nur im Impressum nötig). */
+	mitNummer?: boolean;
+}
+
+const { mitNummer = false } = Astro.props;
+const bezeichnung = (nummer: string) =>
+	nummer.includes('-') ? 'Wirtschafts-Identifikationsnummer' : 'Umsatzsteuer-Identifikationsnummer';
 ---
 
+<p>{SEITE.name} ist der gemeinsame Auftritt von:</p>
 {
-	vollstaendig || import.meta.env.DEV ? (
-		<>
-			<p>{SEITE.name} ist der gemeinsame Auftritt von:</p>
-			{RECHT.anbieter.map((person) => (
-				<p>
-					{person.vorname} {person.nachname || '[Nachname fehlt]'}, selbstständig
-					<br />
-					{person.strasse || '[Anschrift fehlt]'}
-					<br />
-					{`${person.plz} ${person.ort}`}
-					{person.ustId && (
-						<>
-							<br />
-							Identifikationsnummer: {person.ustId}
-						</>
-					)}
-				</p>
-			))}
-		</>
-	) : (
+	RECHT.anbieter.map((person) => (
 		<p>
-			{SEITE.name}
+			{person.name}, selbstständig
 			<br />
-			{RECHT.uebergang.strasse}
+			{person.strasse}
 			<br />
-			{`${RECHT.uebergang.plz} ${RECHT.uebergang.ort}`}
-			<br />
-			{RECHT.uebergang.land}
+			{`${person.plz} ${person.ort}`}
+			{mitNummer && person.idNr && (
+				<>
+					<br />
+					{bezeichnung(person.idNr)}: {person.idNr}
+				</>
+			)}
 		</p>
-	)
+	))
 }

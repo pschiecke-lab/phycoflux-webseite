@@ -19,18 +19,14 @@ export const SEITE = {
 
 // Pflichtangaben fürs Impressum (§ 5 DDG) und die Datenschutzseite.
 // Phycoflux ist keine Gesellschaft, sondern der gemeinsame Auftritt zweier Selbstständiger.
-// Solange ein Nachname oder eine Anschrift fehlt, bleibt auf der veröffentlichten Seite die bisherige Angabe stehen;
-// die lokale Vorschau (npm run dev) zeigt, was noch fehlt.
 export const RECHT = {
 	anbieter: [
-		// ustId: Umsatzsteuer- oder Wirtschafts-Identifikationsnummer, falls vorhanden (nicht die Steuernummer).
-		{ vorname: 'Philipp', nachname: '', strasse: '', plz: '', ort: '', ustId: '' },
-		{ vorname: 'Timo', nachname: '', strasse: 'Charlottenstr. 19', plz: '30449', ort: 'Hannover', ustId: '' },
+		// idNr: Umsatzsteuer-ID (DE + 9 Ziffern) oder Wirtschafts-ID (mit Anhang wie -00001), nicht die Steuernummer.
+		{ name: 'Philipp Schiecke', strasse: 'Spannhagenstr. 24', plz: '30655', ort: 'Hannover', idNr: 'DE343603491' },
+		{ name: 'Timo Wöltje', strasse: 'Charlottenstr. 19', plz: '30449', ort: 'Hannover', idNr: 'DE357195293' },
 	],
-	// Bisherige Angabe, nur solange oben etwas fehlt.
-	uebergang: { strasse: 'Charlottenstr. 19', plz: '30449', ort: 'Hannover', land: 'Deutschland' },
-	// Verantwortlich für redaktionelle Inhalte (§ 18 Abs. 2 MStV): voller Name einer der beiden Personen.
-	inhaltlichVerantwortlich: '',
+	// Verantwortlich für redaktionelle Inhalte (§ 18 Abs. 2 MStV): eine der beiden Personen.
+	inhaltlichVerantwortlich: 'Philipp Schiecke',
 };
 
 export const NAVIGATION = [
