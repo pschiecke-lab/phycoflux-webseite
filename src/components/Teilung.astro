@@ -1,0 +1,91 @@
+---
+// Schema der Vermehrung von Chlorella: Eine Zelle wächst, teilt sich innerhalb der
+// Mutterzellwand und entlässt die Tochterzellen. Gezeigt ist der Fall mit vier Tochterzellen.
+---
+
+<figure class="teilung">
+	<svg viewBox="0 0 420 150" role="img" aria-label="Schema in vier Schritten: junge Zelle, gewachsene Zelle, Mutterzelle mit vier Tochterzellen, vier freie Tochterzellen.">
+		<path class="weg" d="M66 62H92M170 62H190M286 62H306"></path>
+		<path class="spitze" d="M91 56.5L99 62L91 67.5ZM189 56.5L197 62L189 67.5ZM305 56.5L313 62L305 67.5Z"></path>
+
+		<circle class="zelle" cx="42" cy="62" r="13"></circle>
+		<circle class="glanz" cx="38" cy="58" r="4"></circle>
+
+		<circle class="zelle" cx="134" cy="62" r="27"></circle>
+		<circle class="glanz" cx="125" cy="53" r="8"></circle>
+
+		<circle class="mutter" cx="241" cy="62" r="34"></circle>
+		<circle class="zelle" cx="228" cy="49" r="12"></circle>
+		<circle class="zelle" cx="254" cy="49" r="12"></circle>
+		<circle class="zelle" cx="228" cy="75" r="12"></circle>
+		<circle class="zelle" cx="254" cy="75" r="12"></circle>
+
+		<circle class="zelle" cx="343" cy="42" r="13"></circle>
+		<circle class="zelle" cx="384" cy="34" r="13"></circle>
+		<circle class="zelle" cx="350" cy="84" r="13"></circle>
+		<circle class="zelle" cx="392" cy="76" r="13"></circle>
+
+		<g class="schrift" text-anchor="middle">
+			<text x="42" y="132">jung</text>
+			<text x="134" y="132">gewachsen</text>
+			<text x="241" y="132">Teilung</text>
+			<text x="367" y="132">Tochterzellen</text>
+		</g>
+	</svg>
+	<figcaption>Schema mit vier Tochterzellen. Die Zahl kann abweichen.</figcaption>
+</figure>
+
+<style>
+	.teilung {
+		margin: 0;
+	}
+
+	svg {
+		width: 100%;
+		height: auto;
+		padding: 1.25rem 1rem 0.75rem;
+		border: 1px solid var(--linie);
+		border-radius: var(--radius);
+		background: var(--flaeche);
+	}
+
+	.zelle {
+		fill: var(--akzent);
+		stroke: color-mix(in srgb, var(--akzent) 60%, var(--tiefsee));
+		stroke-width: 1.2;
+	}
+
+	.glanz {
+		fill: #fff;
+		opacity: 0.28;
+	}
+
+	.mutter {
+		fill: color-mix(in srgb, var(--akzent) 20%, transparent);
+		stroke: color-mix(in srgb, var(--akzent) 60%, var(--tiefsee));
+		stroke-width: 1.5;
+	}
+
+	.weg {
+		fill: none;
+		stroke: var(--fluss);
+		stroke-width: 2;
+	}
+
+	.spitze {
+		fill: var(--fluss);
+	}
+
+	.schrift text {
+		font-family: var(--schrift-kopf);
+		font-size: 14.5px;
+		fill: var(--tinte-2);
+	}
+
+	figcaption {
+		margin-top: 0.7rem;
+		font-size: 0.9rem;
+		line-height: 1.45;
+		color: var(--tinte-2);
+	}
+</style>

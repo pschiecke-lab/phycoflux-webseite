@@ -51,7 +51,7 @@ const kammern = [
 		<path class="stroemung" d="M88 176H512"></path>
 		<circle class="anschluss" cx="88" cy="176" r="10"></circle>
 		<circle class="anschluss" cx="512" cy="176" r="10"></circle>
-		<text class="schrift" x="-46" y="162">Medium →</text>
+		<text class="schrift schrift--medium" x="-46" y="162">Medium →</text>
 
 		<!-- Kammern mit Zellen -->
 		{
@@ -102,8 +102,10 @@ const kammern = [
 			<text class="schrift schrift--marke" x="514" y="413">04</text>
 		</g>
 		<circle class="lupe-rand" cx="446" cy="394" r="92"></circle>
-		<rect class="geraet" x="386" y="476" width="120" height="22" rx="11"></rect>
-		<text class="schrift schrift--hell" x="446" y="491" text-anchor="middle">4 Zellen erkannt</text>
+		<g class="schild">
+			<rect class="geraet" x="386" y="476" width="120" height="22" rx="11"></rect>
+			<text class="schrift schrift--hell" x="446" y="491" text-anchor="middle">4 Zellen erkannt</text>
+		</g>
 
 		<!-- Wachstumskurven -->
 		<text class="schrift" x="56" y="344">Wachstum je Zelle</text>
@@ -334,6 +336,33 @@ const kammern = [
 		stroke-width: 2;
 		opacity: 0;
 		animation: aufleuchten 10s 0.3s infinite;
+	}
+
+	/* Schmale Bildschirme: Die Grafik wird klein, die Beschriftung bleibt lesbar. */
+	@media (max-width: 40rem) {
+		.schrift {
+			font-size: 17px;
+			letter-spacing: 0.02em;
+		}
+
+		.schrift--medium {
+			font-size: 15px;
+			letter-spacing: 0;
+		}
+
+		.schrift--marke {
+			font-size: 14px;
+		}
+
+		.schrift--hell {
+			font-size: 10px;
+			letter-spacing: 0.03em;
+		}
+
+		.schild {
+			transform: scale(1.6);
+			transform-origin: 446px 487px;
+		}
 	}
 
 	@keyframes stroemen {

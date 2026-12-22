@@ -1,5 +1,6 @@
-// Alle Bildplätze der Seite. Solange zu einem Eintrag keine Datei existiert,
-// zeigt die Seite an dieser Stelle einen Platzhalter mit der Beschreibung.
+// Alle Bildplätze der Seite. Solange zu einem Eintrag keine Datei existiert, zeigt die lokale
+// Vorschau (npm run dev) dort einen Platzhalter mit der Beschreibung. Auf der veröffentlichten
+// Seite bleibt der Platz leer.
 //
 // Foto einsetzen: Datei unter src/assets/fotos/<schlüssel>.jpg ablegen
 // (auch .png, .webp), z. B. src/assets/fotos/aufbau-gesamt.jpg. Mehr dazu in FOTOS.md.
@@ -45,7 +46,7 @@ export const FOTOS = {
 		motiv: 'Chlorella-Kulturen in Flaschen unter Wachstumslicht',
 		format: '3:2',
 		art: 'Foto',
-		alt: 'Kulturen von Chlorella vulgaris in Glasflaschen unter Wachstumslicht',
+		alt: 'Grüne Algenkulturen in Glasflaschen, von hinten beleuchtet',
 	},
 	'portrait-philipp': {
 		titel: 'Philipp',

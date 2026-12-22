@@ -17,3 +17,11 @@ for (const [pfad, modul] of Object.entries(dateien)) {
 export function fotoDatei(id: FotoId): ImageMetadata | undefined {
 	return vorhanden.get(id);
 }
+
+/**
+ * Ob ein Bildplatz etwas anzeigt. Auf der veröffentlichten Seite nur, wenn das Foto vorliegt;
+ * in der lokalen Vorschau (npm run dev) steht sonst ein Platzhalter mit dem gewünschten Motiv.
+ */
+export function zeigtFoto(id: FotoId): boolean {
+	return vorhanden.has(id) || import.meta.env.DEV;
+}

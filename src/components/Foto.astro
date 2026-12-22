@@ -1,9 +1,10 @@
 ---
-// Bildplatz: zeigt das Foto aus src/assets/fotos/<id>.jpg – oder, solange es fehlt,
-// einen Platzhalter mit der Beschreibung des Motivs aus src/data/fotos.ts.
+// Bildplatz: zeigt das Foto aus src/assets/fotos/<id>.jpg. Solange es fehlt, steht in der lokalen
+// Vorschau (npm run dev) ein Platzhalter mit dem Motiv aus src/data/fotos.ts; auf der
+// veröffentlichten Seite bleibt der Platz leer.
 import { Image } from 'astro:assets';
 import { FOTOS, type FotoId } from '../data/fotos';
-import { fotoDatei } from '../lib/fotos';
+import { fotoDatei, zeigtFoto } from '../lib/fotos';
 
 interface Props {
 	id: FotoId;
@@ -30,7 +31,7 @@ const [breite, hoehe] = wunsch.format.split(':').map(Number);
 const artText = { Foto: 'Foto folgt', Mikroskopbild: 'Mikroskopbild folgt', Screenshot: 'Bildschirmfoto folgt' }[wunsch.art];
 ---
 
-<figure class:list={['foto', klasse]}>
+{zeigtFoto(id) && <figure class:list={['foto', klasse]}>
 	{
 		bild ? (
 			<Image
@@ -62,7 +63,7 @@ const artText = { Foto: 'Foto folgt', Mikroskopbild: 'Mikroskopbild folgt', Scre
 		)
 	}
 	{unterschrift && <figcaption>{unterschrift}</figcaption>}
-</figure>
+</figure>}
 
 <style>
 	.foto {

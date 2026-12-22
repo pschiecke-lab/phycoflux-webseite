@@ -1,10 +1,13 @@
 ---
 import { getCollection } from 'astro:content';
 import BeitragZeile from '../components/BeitragZeile.astro';
+import FeldSymbol from '../components/FeldSymbol.astro';
 import Foto from '../components/Foto.astro';
 import HeroGrafik from '../components/HeroGrafik.astro';
 import HeroZellen from '../components/HeroZellen.astro';
+import Vergleich from '../components/Vergleich.astro';
 import Basis from '../layouts/Basis.astro';
+import { zeigtFoto } from '../lib/fotos';
 import { pfad } from '../lib/pfad';
 import { SEITE } from '../site.config';
 
@@ -19,21 +22,25 @@ const hintergrund: 'raster' | 'zellen' = 'zellen';
 const arbeitsfelder = [
 	{
 		titel: 'Mikrofluidik',
+		symbol: 'chip',
 		text: 'Kultivierung in Chips, in denen einzelne Zellen über lange Zeit beobachtbar bleiben.',
 	},
 	{
 		titel: 'Licht und Medienfluss',
+		symbol: 'licht',
 		text: 'Beleuchtung und Versorgung mit Nährmedium, genau und reproduzierbar einstellbar.',
 	},
 	{
 		titel: 'Mikroskopie',
+		symbol: 'mikroskop',
 		text: 'Automatisierte Zeitrafferaufnahmen am Forschungsmikroskop.',
 	},
 	{
 		titel: 'Bildanalyse',
+		symbol: 'analyse',
 		text: 'KI-gestützte Software, die Zellen erkennt und ihr Wachstum einzeln auswertet.',
 	},
-];
+] as const;
 ---
 
 <Basis>
@@ -87,7 +94,14 @@ const arbeitsfelder = [
 					<a class="weiter" href={pfad('/vorhaben/')}>Mehr zum Vorhaben <span class="pfeil" aria-hidden="true">→</span></a>
 				</div>
 			</div>
-			<div class="vorhaben-foto"><Foto id="aufbau-gesamt" /></div>
+			<div class="vorhaben-bild"><Vergleich /></div>
+			{
+				zeigtFoto('aufbau-gesamt') && (
+					<div class="vorhaben-bild">
+						<Foto id="aufbau-gesamt" />
+					</div>
+				)
+			}
 		</div>
 	</section>
 
@@ -101,19 +115,17 @@ const arbeitsfelder = [
 				</div>
 				<a class="weiter" href={pfad('/vorhaben/#ansatz')}>Zum Ansatz <span class="pfeil" aria-hidden="true">→</span></a>
 			</div>
-			<ol class="felder">
+			<ul class="felder">
 				{
-					arbeitsfelder.map((feld, i) => (
+					arbeitsfelder.map((feld) => (
 						<li>
-							<span class="feld-nummer" aria-hidden="true">
-								{String(i + 1).padStart(2, '0')}
-							</span>
+							<FeldSymbol art={feld.symbol} />
 							<h3>{feld.titel}</h3>
 							<p>{feld.text}</p>
 						</li>
 					))
 				}
-			</ol>
+			</ul>
 		</div>
 	</section>
 
@@ -258,7 +270,7 @@ const arbeitsfelder = [
 		color: var(--tinte);
 	}
 
-	.vorhaben-foto {
+	.vorhaben-bild {
 		margin-top: clamp(2.5rem, 6vw, 4.5rem);
 	}
 
@@ -282,14 +294,6 @@ const arbeitsfelder = [
 	.felder li + li {
 		padding-left: 1.5rem;
 		border-left: 1px solid var(--linie);
-	}
-
-	.feld-nummer {
-		font-family: var(--schrift-mono);
-		font-size: 0.75rem;
-		font-weight: 500;
-		letter-spacing: 0.09em;
-		color: var(--akzent-text);
 	}
 
 	.felder h3 {

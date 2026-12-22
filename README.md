@@ -54,13 +54,13 @@ Hier beginnt der Text. **Fett**, *kursiv*, [Links](/vorhaben/) – normales Mark
 ```
 
 - `entwurf: true` im Kopf: Der Beitrag ist nur in der lokalen Vorschau (`npm run dev`) zu sehen, nicht auf der veröffentlichten Seite.
-- `titelbild` ist freiwillig. Statt einer Datei kann `titelfoto: <bildplatz>` auf einen Bildplatz aus `src/data/fotos.ts` verweisen.
+- `titelbild` ist freiwillig. Es erscheint auch klein in der Beitragsliste; ohne Bild steht dort das Logo-Zeichen. Statt einer Datei kann `titelfoto: <bildplatz>` auf einen Bildplatz aus `src/data/fotos.ts` verweisen.
 - Tabellen, Listen und Code funktionieren wie in Markdown üblich.
 - In `.mdx`-Dateien müssen die Zeichen `<` und `{` im Fließtext als `&lt;` und `&#123;` geschrieben werden. Wer das vermeiden will, nennt die Datei `.md`.
 
 ## Fotos
 
-Wo noch kein Foto vorliegt, zeigt die Seite einen Platzhalter. Was zu fotografieren ist und wie die Dateien heißen müssen, steht in [`FOTOS.md`](FOTOS.md).
+Wo noch kein Foto vorliegt, zeigt die lokale Vorschau (`npm run dev`) einen Platzhalter; auf der veröffentlichten Seite bleibt der Platz leer. Was zu fotografieren ist und wie die Dateien heißen müssen, steht in [`FOTOS.md`](FOTOS.md).
 
 ## Veröffentlichen
 

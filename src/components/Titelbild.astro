@@ -1,10 +1,11 @@
 ---
 // Titelbild eines Beitrags. Reihenfolge:
-// 1. echtes Foto (Bildplatz, zu dem eine Datei vorliegt), 2. Abbildung (titelbild), 3. Platzhalter.
+// 1. echtes Foto (Bildplatz, zu dem eine Datei vorliegt), 2. Abbildung (titelbild),
+// 3. Platzhalter – nur in der lokalen Vorschau.
 import type { ImageMetadata } from 'astro';
 import { Image } from 'astro:assets';
 import { istFotoId } from '../data/fotos';
-import { fotoDatei } from '../lib/fotos';
+import { fotoDatei, zeigtFoto } from '../lib/fotos';
 import Foto from './Foto.astro';
 
 interface Props {
@@ -21,7 +22,7 @@ if (titelfoto && !istFotoId(titelfoto)) {
 
 const fotoId = titelfoto && istFotoId(titelfoto) ? titelfoto : undefined;
 const fotoDa = fotoId ? Boolean(fotoDatei(fotoId)) : false;
-const hatBild = Boolean(fotoId || titelbild);
+const hatBild = Boolean(titelbild || (fotoId && zeigtFoto(fotoId)));
 ---
 
 {

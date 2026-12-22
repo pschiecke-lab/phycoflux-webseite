@@ -2,6 +2,7 @@
 import Foto from '../components/Foto.astro';
 import Logo from '../components/Logo.astro';
 import Basis from '../layouts/Basis.astro';
+import { zeigtFoto } from '../lib/fotos';
 import { pfad } from '../lib/pfad';
 import { TEAM } from '../site.config';
 ---
@@ -25,7 +26,7 @@ import { TEAM } from '../site.config';
 		<div class="rahmen personen">
 			{
 				TEAM.map((person) => (
-					<article class="person">
+					<article class:list={['person', { 'person--ohne-foto': !zeigtFoto(person.foto) }]}>
 						<Foto id={person.foto} sizes="(min-width: 56rem) 14rem, 60vw" knapp />
 						<div>
 							<h2>{person.name}</h2>
@@ -90,11 +91,22 @@ import { TEAM } from '../site.config';
 		gap: 2.5rem clamp(1.5rem, 5vw, 4rem);
 	}
 
+	.personen:has(.person--ohne-foto) {
+		grid-template-columns: 1fr 1fr;
+	}
+
 	.person {
 		display: grid;
 		grid-template-columns: minmax(0, 11rem) 1fr;
 		gap: 1.5rem;
 		align-items: end;
+	}
+
+	/* Ohne Portrait: Name und Abschluss unter einer Linie. */
+	.person--ohne-foto {
+		grid-template-columns: 1fr;
+		padding-top: 1.25rem;
+		border-top: 1.5px solid var(--tinte);
 	}
 
 	.person h2 {
@@ -160,6 +172,7 @@ import { TEAM } from '../site.config';
 
 	@media (max-width: 40rem) {
 		.personen,
+		.personen:has(.person--ohne-foto),
 		.name {
 			grid-template-columns: 1fr;
 		}

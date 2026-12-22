@@ -1,6 +1,7 @@
 ---
 import Ablauf from '../components/Ablauf.astro';
 import Foto from '../components/Foto.astro';
+import Teilung from '../components/Teilung.astro';
 import Basis from '../layouts/Basis.astro';
 import { pfad } from '../lib/pfad';
 
@@ -44,7 +45,7 @@ const arbeitsfelder: { titel: string; text: string; einblick?: { titel: string; 
 		<div class="rahmen zweispaltig">
 			<div class="mit-foto">
 				<h2>Worum es geht</h2>
-				<Foto id="chip-nahaufnahme" sizes="(min-width: 56rem) 26rem, 100vw" />
+				<Foto id="algenkulturen" sizes="(min-width: 56rem) 26rem, 100vw" />
 			</div>
 			<div class="prosa">
 				<p>
@@ -85,7 +86,7 @@ const arbeitsfelder: { titel: string; text: string; einblick?: { titel: string; 
 		<div class="rahmen zweispaltig">
 			<div class="mit-foto">
 				<h2>Warum <em>Chlorella vulgaris</em>?</h2>
-				<Foto id="algenkulturen" sizes="(min-width: 56rem) 26rem, 100vw" />
+				<Teilung />
 			</div>
 			<div class="prosa">
 				<p>
@@ -133,7 +134,10 @@ const arbeitsfelder: { titel: string; text: string; einblick?: { titel: string; 
 
 	<section class="abschnitt abschnitt--linie">
 		<div class="rahmen zweispaltig">
-			<h2>Stand</h2>
+			<div class="mit-foto">
+				<h2>Stand</h2>
+				<Foto id="chip-nahaufnahme" sizes="(min-width: 56rem) 26rem, 100vw" />
+			</div>
 			<div class="prosa">
 				<p>
 					Das Vorhaben läuft. Derzeit bauen wir die Plattform auf und nehmen ihre Komponenten nacheinander in Betrieb. Über

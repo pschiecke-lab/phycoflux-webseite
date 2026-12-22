@@ -1,6 +1,10 @@
 ---
 import type { CollectionEntry } from 'astro:content';
+import { Image } from 'astro:assets';
+import { istFotoId } from '../data/fotos';
+import { fotoDatei } from '../lib/fotos';
 import { formatDatum, pfad } from '../lib/pfad';
+import Logo from './Logo.astro';
 
 interface Props {
 	beitrag: CollectionEntry<'blog'>;
@@ -9,7 +13,9 @@ interface Props {
 }
 
 const { beitrag, ebene = 3 } = Astro.props;
-const { titel, beschreibung, datum, themen, entwurf } = beitrag.data;
+const { titel, beschreibung, datum, themen, entwurf, titelfoto, titelbild } = beitrag.data;
+// Vorschaubild: echtes Foto, sonst Abbildung, sonst das Zeichen.
+const bild = (titelfoto && istFotoId(titelfoto) ? fotoDatei(titelfoto) : undefined) ?? titelbild;
 const Ueberschrift = `h${ebene}` as 'h2' | 'h3';
 ---
 
@@ -33,15 +39,45 @@ const Ueberschrift = `h${ebene}` as 'h2' | 'h3';
 			)
 		}
 	</div>
+	<div class="vorschau" aria-hidden="true">
+		{bild ? <Image src={bild} alt="" widths={[320, 640, 960]} sizes="(min-width: 40rem) 19rem, 14rem" /> : <Logo form="bildmarke" />}
+	</div>
 </article>
 
 <style>
 	.beitrag {
+		position: relative;
 		display: grid;
-		grid-template-columns: 11rem 1fr;
+		grid-template-columns: 9.5rem minmax(0, 1fr) 13rem;
 		gap: 0.5rem 2rem;
 		padding-block: 1.75rem;
 		border-top: 1px solid var(--linie);
+	}
+
+	.vorschau {
+		display: grid;
+		place-items: center;
+		aspect-ratio: 3 / 2;
+		overflow: hidden;
+		border: 1px solid var(--linie);
+		border-radius: 10px;
+		background: var(--flaeche-2);
+	}
+
+	.vorschau :global(img) {
+		width: 100%;
+		height: 100%;
+		object-fit: cover;
+		transition: transform 0.4s ease;
+	}
+
+	.vorschau :global(svg) {
+		width: auto;
+		height: 46%;
+	}
+
+	.beitrag:hover .vorschau :global(img) {
+		transform: scale(1.03);
 	}
 
 	.beitrag-datum {
@@ -83,8 +119,16 @@ const Ueberschrift = `h${ebene}` as 'h2' | 'h3';
 		transition: background-size 0.25s ease;
 	}
 
-	h2 a:hover,
-	h3 a:hover {
+	/* Die ganze Zeile ist anklickbar. */
+	h2 a::after,
+	h3 a::after {
+		content: '';
+		position: absolute;
+		inset: 0;
+	}
+
+	.beitrag:hover h2 a,
+	.beitrag:hover h3 a {
 		background-size: 100% 2px;
 	}
 
@@ -113,9 +157,24 @@ const Ueberschrift = `h${ebene}` as 'h2' | 'h3';
 		color: var(--tinte-2);
 	}
 
+	@media (max-width: 56rem) {
+		.beitrag {
+			grid-template-columns: minmax(0, 1fr) 11rem;
+		}
+
+		.beitrag-datum {
+			grid-column: 1 / -1;
+		}
+	}
+
 	@media (max-width: 40rem) {
 		.beitrag {
-			grid-template-columns: 1fr;
+			grid-template-columns: minmax(0, 1fr) 6.5rem;
+			column-gap: 1.1rem;
+		}
+
+		.vorschau {
+			aspect-ratio: 1;
 		}
 
 		.beitrag-datum {
