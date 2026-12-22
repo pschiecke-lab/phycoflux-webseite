@@ -5,6 +5,7 @@ import FeldSymbol from '../components/FeldSymbol.astro';
 import Foto from '../components/Foto.astro';
 import HeroGrafik from '../components/HeroGrafik.astro';
 import HeroZellen from '../components/HeroZellen.astro';
+import Logo from '../components/Logo.astro';
 import Vergleich from '../components/Vergleich.astro';
 import Basis from '../layouts/Basis.astro';
 import { zeigtFoto } from '../lib/fotos';
@@ -129,7 +130,8 @@ const arbeitsfelder = [
 	</section>
 
 	<!-- Perspektive -->
-	<section class="abschnitt dunkel">
+	<section class="abschnitt dunkel band">
+		<div class="band-zeichen" aria-hidden="true"><Logo form="bildmarke" /></div>
 		<div class="rahmen perspektive">
 			<div>
 				<p class="etikett">Perspektive</p>
@@ -191,6 +193,10 @@ const arbeitsfelder = [
 	.hero {
 		position: relative;
 		overflow: hidden;
+		/* Schwacher Schein in den Logofarben hinter der Grafik. */
+		background:
+			radial-gradient(ellipse 40% 58% at 72% 38%, color-mix(in srgb, var(--akzent) 11%, transparent), transparent),
+			radial-gradient(ellipse 34% 40% at 94% 60%, color-mix(in srgb, var(--fluss) 10%, transparent), transparent);
 		padding-block: clamp(3rem, 7vw, 6rem) clamp(3rem, 7vw, 5.5rem);
 	}
 
@@ -217,8 +223,8 @@ const arbeitsfelder = [
 	.hero-innen {
 		position: relative;
 		display: grid;
-		grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
-		gap: clamp(2rem, 4vw, 3.5rem);
+		grid-template-columns: minmax(0, 1fr) minmax(0, 1.06fr);
+		gap: clamp(2rem, 3.5vw, 3rem);
 		align-items: center;
 	}
 
@@ -253,7 +259,9 @@ const arbeitsfelder = [
 	}
 
 	.vorhaben-titel strong {
+		display: block;
 		font-weight: 600;
+		text-wrap: balance;
 	}
 
 	.vorhaben-text {
@@ -280,19 +288,27 @@ const arbeitsfelder = [
 		margin: 0;
 		padding: 0;
 		list-style: none;
-		border-top: 1.5px solid var(--tinte);
+		/* Gleiche Tafel wie beim Vergleich darüber. */
+		border: 1px solid var(--linie);
+		border-radius: var(--radius);
+		background: var(--flaeche);
 	}
 
 	.felder li {
 		display: flex;
 		flex-direction: column;
 		gap: 0.7rem;
-		padding: 1.5rem 1.5rem 0.5rem 0;
+		padding: clamp(1.25rem, 2.2vw, 1.75rem);
 	}
 
 	.felder li + li {
-		padding-left: 1.5rem;
 		border-left: 1px solid var(--linie);
+	}
+
+	.felder :global(.symbol) {
+		width: 4rem;
+		height: 4rem;
+		margin-bottom: 0.5rem;
 	}
 
 	.felder h3 {
@@ -306,7 +322,30 @@ const arbeitsfelder = [
 	}
 
 	/* ---------- Perspektive ---------- */
+	.band {
+		position: relative;
+		overflow: hidden;
+	}
+
+	/* Das Zeichen groß und angeschnitten rechts neben dem Text. */
+	.band-zeichen {
+		position: absolute;
+		top: 50%;
+		left: min(50% + 31rem, 100% - 13rem);
+		height: 122%;
+		aspect-ratio: 146 / 184;
+		transform: translateY(-50%);
+		opacity: 0.18;
+		pointer-events: none;
+	}
+
+	.band-zeichen :global(svg) {
+		width: 100%;
+		height: 100%;
+	}
+
 	.perspektive {
+		position: relative;
 		display: grid;
 		grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
 		gap: 1.5rem clamp(2rem, 6vw, 5rem);
@@ -319,6 +358,7 @@ const arbeitsfelder = [
 	}
 
 	.perspektive-text {
+		max-width: 29rem;
 		font-size: clamp(1.05rem, 1.5vw, 1.2rem);
 		font-weight: 300;
 		line-height: 1.55;
@@ -355,6 +395,16 @@ const arbeitsfelder = [
 	}
 
 	/* ---------- Schmale Bildschirme ---------- */
+	@media (max-width: 80rem) {
+		.perspektive {
+			grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.1fr);
+		}
+
+		.perspektive-text {
+			max-width: 25rem;
+		}
+	}
+
 	@media (max-width: 62rem) {
 		.hero-innen,
 		.vorhaben,
@@ -366,18 +416,20 @@ const arbeitsfelder = [
 			padding-top: 0;
 		}
 
+		.perspektive-text {
+			max-width: 36rem;
+		}
+
 		.felder {
 			grid-template-columns: 1fr 1fr;
 		}
 
-		.felder li:nth-child(3) {
-			padding-left: 0;
+		.felder li + li:nth-child(3) {
 			border-left: 0;
 		}
 
 		.felder li:nth-child(n + 3) {
 			border-top: 1px solid var(--linie);
-			margin-top: 1.5rem;
 		}
 	}
 
@@ -387,15 +439,15 @@ const arbeitsfelder = [
 			grid-template-columns: 1fr;
 		}
 
-		.felder li,
-		.felder li + li {
-			padding: 1.5rem 0 0.5rem;
-			border-left: 0;
+		/* Hier liegt der Text über dem Zeichen. */
+		.band-zeichen {
+			left: calc(100% - 7rem);
+			opacity: 0.1;
 		}
 
 		.felder li + li {
 			border-top: 1px solid var(--linie);
-			margin-top: 1.25rem;
+			border-left: 0;
 		}
 	}
 </style>
