@@ -8,19 +8,19 @@ titelbild: ../../assets/abbildungen/wachstums-led-stern.png
 titelbildAlt: 'Layout einer sechseckigen LED-Platine: drei LED-Plätze in der Mitte, außen sechs Lötflächen mit den Beschriftungen 1+ bis 3−'
 ---
 
-Wie viel Licht welcher Farbe braucht eine Alge, um gut zu wachsen? Wer das untersuchen will, muss Rot, Blau und Weiß unabhängig voneinander einstellen können. Fertige LED-Module machen das schwer: Meist sind die LEDs darauf fest in Reihe geschaltet.
+Wie gut Algen wachsen, hängt neben der Lichtmenge auch von der Lichtfarbe ab. Um beides getrennt untersuchen zu können, möchten wir Rot, Blau und Weiß unabhängig voneinander einstellen. Auf vielen fertigen LED-Modulen sind die LEDs jedoch fest in Reihe geschaltet.
 
 Für unser Wachstumslicht haben wir deshalb eine eigene Platine entworfen.
 
-## Ein Sechseck mit sechs Anschlüssen
+## Aufbau der Platine
 
-Die Platine ist ein Sechseck mit 20 mm Schlüsselweite. In der Mitte sitzen drei Hochleistungs-LEDs dicht beieinander, sodass das Licht der drei Farben fast aus einem Punkt kommt.
+Die Platine ist sechseckig und hat eine Schlüsselweite von 20 mm. In der Mitte sitzen drei Hochleistungs-LEDs im Abstand von wenigen Millimetern, sodass das Licht der drei Farben von nahezu derselben Stelle ausgeht.
 
-Entscheidend ist der Rand: Jede LED hat dort ihre eigenen Lötflächen für Plus und Minus. Die drei LEDs lassen sich einzeln betreiben, in Reihe schalten oder nach Farbe trennen. Für die Kühlung ist die Platine als Aluminium-Platine ausgelegt.
+Am Rand hat jede LED eigene Lötflächen für Plus und Minus. Die drei LEDs lassen sich dadurch einzeln betreiben oder bei Bedarf in Reihe schalten. Zur besseren Wärmeableitung ist sie als Aluminiumplatine ausgelegt.
 
-## Gezeichnet vom Skript
+## Layout per Skript
 
-Das Layout ist nicht von Hand gezeichnet. Ein Skript erzeugt die Geometrie, setzt 16 Stück zu einem Fertigungsnutzen zusammen und schreibt die Fertigungsdaten. Ändert sich ein Maß, entsteht alles neu.
+Das Layout wird von einem Skript erzeugt. Es berechnet die Geometrie, setzt 16 Platinen zu einem Fertigungsnutzen zusammen und gibt die Fertigungsdaten aus. Wenn sich ein Maß ändert, lassen sich alle Daten ohne Handarbeit neu erstellen.
 
 ![Fertigungsnutzen mit vier mal vier sechseckigen Platinen](../../assets/abbildungen/wachstums-led-nutzen.png)
 
@@ -28,4 +28,4 @@ Das Layout ist nicht von Hand gezeichnet. Ein Skript erzeugt die Geometrie, setz
 
 ## Wie es weitergeht
 
-Betrieben werden die LEDs an unserem [LED-Treiber](/blog/licht-ohne-flimmern/), jede Farbe an einem eigenen Kanal. Als Nächstes legen wir fest, wie Verdrahtung und Kühlung im fertigen Aufbau aussehen.
+Betrieben werden die LEDs an unserem [LED-Treiber](/blog/licht-ohne-flimmern/), jede Farbe an einem eigenen Kanal. Als Nächstes legen wir Verdrahtung und Kühlung für den fertigen Aufbau fest.

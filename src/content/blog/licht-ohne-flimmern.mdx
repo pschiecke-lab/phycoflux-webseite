@@ -8,19 +8,23 @@ titelbild: ../../assets/abbildungen/led-treiber-5k-platine.png
 titelbildAlt: 'Rendering einer Leiterplatte mit fünf gleich aufgebauten Regelkanälen nebeneinander, darüber Schraubklemmen für die LEDs'
 ---
 
-Wer Algen unter dem Mikroskop beim Wachsen beobachten will, braucht zweierlei Licht: eines, das die Zellen wachsen lässt, und eines, mit dem die Kamera misst. Beide müssen sich fein dosieren lassen – und genau das liefern, was eingestellt ist.
+Um das Wachstum von Algen unter dem Mikroskop zu verfolgen, brauchen wir Licht für zwei Aufgaben. Das Wachstumslicht versorgt die Zellen mit Energie, das Messlicht dient der Bildaufnahme. Beide sollen sich fein einstellen lassen und den eingestellten Wert zuverlässig halten.
 
-## Das Problem mit dem Dimmen
+## Pulsweitenmodulation und Kamera
 
-Die meisten LED-Dimmer arbeiten mit Pulsweitenmodulation, kurz PWM: Die LED wird sehr schnell ein- und ausgeschaltet, und je länger die Pausen, desto dunkler erscheint sie. Das Auge merkt davon nichts. Eine Kamera mit kurzer Belichtungszeit schon – je nachdem, wie viele Lichtpulse in eine Belichtung fallen, wird das Bild heller oder dunkler.
+Viele LED-Dimmer arbeiten mit Pulsweitenmodulation (PWM). Die LED wird dabei in schneller Folge ein- und ausgeschaltet, und der Anteil der Einschaltzeit bestimmt die mittlere Helligkeit. Bei ausreichend hoher Frequenz nimmt das Auge nur diesen Mittelwert wahr.
 
-Für die Algen wäre gepulstes Licht außerdem eine zusätzliche Versuchsgröße. Die möchten wir nur dann haben, wenn wir sie bewusst einstellen.
+Bei einer Kamera kommt es auf die Belichtungszeit an. Umfasst eine Belichtung nur wenige Pulse und ist sie nicht auf deren Takt abgestimmt, erhält der Sensor von Bild zu Bild unterschiedlich viel Licht. Das betrifft Kameras mit Global Shutter ebenso wie solche mit Rolling Shutter, äußert sich aber verschieden. Beim Global Shutter schwankt die Helligkeit des gesamten Bildes. Beim Rolling Shutter, der die Bildzeilen zeitversetzt belichtet, entstehen helle und dunkle Streifen. Beides stört vor allem dann, wenn Helligkeiten zwischen Bildern verglichen werden sollen, etwa bei Fluoreszenzaufnahmen.
+
+Mit einer hohen PWM-Frequenz, längeren Belichtungszeiten oder einer Synchronisation von Licht und Kamera lässt sich der Effekt verringern. Wir möchten die Belichtungszeit aber frei wählen können, ohne auf den Takt der Beleuchtung Rücksicht zu nehmen.
+
+Hinzu kommt die Wirkung auf die Algen. Je nach Frequenz und Pulsdauer kann gepulstes Licht das Wachstum anders beeinflussen als Dauerlicht gleicher mittlerer Intensität. Diese Einflussgröße soll nur dann im Versuch vorkommen, wenn wir sie gezielt untersuchen.
 
 ## Der Ansatz
 
-Unser LED-Treiber dimmt deshalb nicht über die Zeit, sondern über den Strom: Jeder Kanal regelt analog genau den Strom, der eingestellt ist. Die LED leuchtet gleichmäßig, bei jeder Helligkeit.
+Unser LED-Treiber kommt deshalb ohne PWM aus. Die Helligkeit wird über die Stromstärke eingestellt, und eine analoge Regelung hält den Strom in jedem Kanal konstant. Die LED leuchtet dadurch gleichmäßig, auch bei geringer Helligkeit.
 
-Das Gerät hat fünf Kanäle – für Hellfeld, Fluoreszenz-Messlicht und Wachstumslicht in drei Farben. Es lässt sich am Gerät, vom Rechner und aus der Mikroskop-Software heraus bedienen. Über einen Trigger-Eingang kann die Kamera das Licht schalten, sodass zum Beispiel das Wachstumslicht während einer Messung aus ist.
+Das Gerät hat fünf Kanäle für Hellfeld, Fluoreszenz-Messlicht und Wachstumslicht in drei Farben. Es lässt sich direkt am Gerät, vom Rechner und aus der Mikroskop-Software heraus bedienen. Über einen Trigger-Eingang kann die Kamera die Beleuchtung während der Belichtung freigeben. Außerdem ist jeder Kanal einzeln schaltbar, sodass zum Beispiel das Wachstumslicht während einer Messung ausgeschaltet werden kann.
 
 ![Entwurf des Gehäuses: flaches, dunkles Aluminiumgehäuse mit Display, zwei Tasten und Drehknopf in der Frontblende](../../assets/abbildungen/led-treiber-gehaeuse.png)
 
@@ -28,14 +32,16 @@ Das Gerät hat fünf Kanäle – für Hellfeld, Fluoreszenz-Messlicht und Wachst
 
 ## Erste Messungen
 
+Die folgenden Werte stammen von der einkanaligen Ausführung des Treibers, deren Regelung genauso aufgebaut ist.
+
 | Messung | Ergebnis |
 | --- | --- |
 | Abweichung vom Sollwert nach Kalibrierung | bis 1 A höchstens 1 mA |
 | Einschalten bis 90 % des Sollwerts | 0,40 ms bei 1 A |
 | Überschwingen beim Einschalten | keines |
 
-Eine Erkenntnis am Rande: Je kleiner der Strom, desto später beginnt er nach dem Einschalten zu steigen. Für Dauerlicht spielt das keine Rolle; für sehr kurze Lichtpulse braucht es genügend Strom.
+Die Einschaltverzögerung hängt vom eingestellten Strom ab und nimmt bei kleinen Strömen zu. Für Dauerlicht ist das unerheblich, bei sehr kurzen Lichtpulsen muss es berücksichtigt werden.
 
 ## Wie es weitergeht
 
-Als Nächstes stehen Tests unter Dauerlast und der Betrieb zusammen mit der Kamera an.
+Als Nächstes prüfen wir den Treiber unter Dauerlast und im Zusammenspiel mit der Kamera.
