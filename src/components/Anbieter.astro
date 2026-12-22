@@ -1,0 +1,39 @@
+---
+// Wer die Seite anbietet: beide Personen mit Namen und Anschrift, für Impressum und Datenschutz.
+import { RECHT, SEITE } from '../site.config';
+
+const vollstaendig = RECHT.anbieter.every((person) => person.nachname && person.strasse);
+---
+
+{
+	vollstaendig || import.meta.env.DEV ? (
+		<>
+			<p>{SEITE.name} ist der gemeinsame Auftritt von:</p>
+			{RECHT.anbieter.map((person) => (
+				<p>
+					{person.vorname} {person.nachname || '[Nachname fehlt]'}, selbstständig
+					<br />
+					{person.strasse || '[Anschrift fehlt]'}
+					<br />
+					{`${person.plz} ${person.ort}`}
+					{person.ustId && (
+						<>
+							<br />
+							Identifikationsnummer: {person.ustId}
+						</>
+					)}
+				</p>
+			))}
+		</>
+	) : (
+		<p>
+			{SEITE.name}
+			<br />
+			{RECHT.uebergang.strasse}
+			<br />
+			{`${RECHT.uebergang.plz} ${RECHT.uebergang.ort}`}
+			<br />
+			{RECHT.uebergang.land}
+		</p>
+	)
+}

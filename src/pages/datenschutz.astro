@@ -1,8 +1,7 @@
 ---
+import Anbieter from '../components/Anbieter.astro';
 import Basis from '../layouts/Basis.astro';
-import { RECHT, SEITE } from '../site.config';
-
-const verantwortlich = RECHT.firmierung || SEITE.name;
+import { SEITE } from '../site.config';
 ---
 
 <Basis titel="Datenschutz" beschreibung="Datenschutzerklärung von Phycoflux: Diese Seite kommt ohne Cookies, Tracking und eingebundene Dienste aus.">
@@ -20,10 +19,8 @@ const verantwortlich = RECHT.firmierung || SEITE.name;
 		<div class="rahmen">
 			<div class="prosa">
 				<h2>Verantwortlich</h2>
+				<Anbieter />
 				<p>
-					{verantwortlich}<br />
-					{SEITE.adresse.strasse}<br />
-					{`${SEITE.adresse.plz} ${SEITE.adresse.ort}`}<br />
 					E-Mail: <a href={`mailto:${SEITE.email}`}>{SEITE.email}</a>
 				</p>
 

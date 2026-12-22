@@ -5,7 +5,7 @@ import { SEITE } from '../site.config';
 const telefonLink = SEITE.telefon.replace(/[^+\d]/g, '');
 ---
 
-<Basis titel="Kontakt" beschreibung="Kontakt zu Phycoflux in Hannover: per E-Mail, Telefon oder Post.">
+<Basis titel="Kontakt" beschreibung="Kontakt zu Phycoflux in Hannover: per E-Mail oder Telefon.">
 	<header class="seitenkopf">
 		<div class="rahmen">
 			<p class="etikett">Kontakt</p>
@@ -34,12 +34,8 @@ const telefonLink = SEITE.telefon.replace(/[^+\d]/g, '');
 					)
 				}
 				<div class="weg">
-					<h2>Anschrift</h2>
-					<address>
-						{SEITE.name}<br />
-						{SEITE.adresse.strasse}<br />
-						{`${SEITE.adresse.plz} ${SEITE.adresse.ort}`}
-					</address>
+					<h2>Ort</h2>
+					<address>{SEITE.ort}</address>
 				</div>
 			</div>
 		</div>

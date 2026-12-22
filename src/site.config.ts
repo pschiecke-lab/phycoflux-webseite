@@ -13,26 +13,23 @@ export const SEITE = {
 	email: 'info@phycoflux.com',
 	// Leer lassen, wenn keine Telefonnummer auf der Seite stehen soll.
 	telefon: '+49 176 74722447',
-	adresse: {
-		strasse: 'Charlottenstr. 19',
-		plz: '30449',
-		ort: 'Hannover',
-		land: 'Deutschland',
-	},
+	// Fußzeile und Kontaktseite nennen nur den Ort. Die Anschriften stehen allein in Impressum und Datenschutz (RECHT).
+	ort: 'Hannover',
 };
 
-// Pflichtangaben fürs Impressum (§ 5 DDG). Leere Felder werden nicht angezeigt –
-// vor dem Livegang auf phycoflux.com bitte ausfüllen.
+// Pflichtangaben fürs Impressum (§ 5 DDG) und die Datenschutzseite.
+// Phycoflux ist keine Gesellschaft, sondern der gemeinsame Auftritt zweier Selbstständiger.
+// Solange ein Nachname oder eine Anschrift fehlt, bleibt auf der veröffentlichten Seite die bisherige Angabe stehen;
+// die lokale Vorschau (npm run dev) zeigt, was noch fehlt.
 export const RECHT = {
-	// Vollständiger Name des Unternehmens mit Rechtsform, z. B. „Phycoflux GbR“ oder „Phycoflux UG (haftungsbeschränkt)“.
-	firmierung: '',
-	// Vertretungsberechtigte Personen mit Vor- und Nachnamen.
-	vertreten: [] as string[],
-	// Nur bei eingetragenen Gesellschaften: Registergericht und Nummer, z. B. „Amtsgericht Hannover, HRB 123456“.
-	register: '',
-	// Umsatzsteuer-Identifikationsnummer, falls vorhanden.
-	ustId: '',
-	// Verantwortlich für redaktionelle Inhalte (§ 18 Abs. 2 MStV): Name, Anschrift wie oben.
+	anbieter: [
+		// ustId: Umsatzsteuer- oder Wirtschafts-Identifikationsnummer, falls vorhanden (nicht die Steuernummer).
+		{ vorname: 'Philipp', nachname: '', strasse: '', plz: '', ort: '', ustId: '' },
+		{ vorname: 'Timo', nachname: '', strasse: 'Charlottenstr. 19', plz: '30449', ort: 'Hannover', ustId: '' },
+	],
+	// Bisherige Angabe, nur solange oben etwas fehlt.
+	uebergang: { strasse: 'Charlottenstr. 19', plz: '30449', ort: 'Hannover', land: 'Deutschland' },
+	// Verantwortlich für redaktionelle Inhalte (§ 18 Abs. 2 MStV): voller Name einer der beiden Personen.
 	inhaltlichVerantwortlich: '',
 };
 

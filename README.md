@@ -72,7 +72,7 @@ Solange die Seite unter `…github.io` läuft, ist sie für Suchmaschinen gesper
 
 ## Vor dem Livegang
 
-- `src/site.config.ts`: Angaben unter `RECHT` ausfüllen (Firmierung mit Rechtsform, Vertretungsberechtigte, ggf. Register und USt-IdNr.).
+- `src/site.config.ts`: Angaben unter `RECHT` ausfüllen (beide Nachnamen, inhaltlich verantwortliche Person, ggf. USt-IdNr. oder Wirtschafts-IdNr.).
 - Impressum und Datenschutzerklärung prüfen (lassen).
 - Texte gegenlesen.
 

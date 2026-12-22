@@ -25,8 +25,7 @@ const jahr = new Date().getFullYear();
 				<h2>Kontakt</h2>
 				<address>
 					{SEITE.name}<br />
-					{SEITE.adresse.strasse}<br />
-					{`${SEITE.adresse.plz} ${SEITE.adresse.ort}`}
+					{SEITE.ort}
 				</address>
 				<p><a href={`mailto:${SEITE.email}`}>{SEITE.email}</a></p>
 			</div>
@@ -41,7 +40,7 @@ const jahr = new Date().getFullYear();
 			</nav>
 		</div>
 
-		<p class="fuss-unten">© {jahr} {SEITE.name} · {SEITE.adresse.ort}</p>
+		<p class="fuss-unten">© {jahr} {SEITE.name} · {SEITE.ort}</p>
 	</div>
 </footer>
 
