@@ -6,6 +6,26 @@ import Teilung from '../components/Teilung.astro';
 import Basis from '../layouts/Basis.astro';
 import { pfad } from '../lib/pfad';
 
+// Bewusst allgemein gehalten: keine Hersteller, Typen oder Fotos der Geräte.
+const ausstattung = [
+	{
+		titel: 'Konfokale Mikroskopie',
+		text: 'Ein aufrechtes Laser-Scanning-Mikroskop. Zwei inverse Systeme sind im Aufbau.',
+	},
+	{
+		titel: 'Fluoreszenzmikroskopie',
+		text: 'Inverse, motorisierte Mikroskope, auch mit Phasenkontrast.',
+	},
+	{
+		titel: 'Übersicht und Kontrolle',
+		text: 'Ein Mikroskop für Kulturen in Petrischalen und ein Stereomikroskop.',
+	},
+	{
+		titel: 'Labor und Werkstatt',
+		text: 'Ausrüstung für die Kultivierung der Algen und für den Bau eigener Geräte.',
+	},
+];
+
 const arbeitsfelder: { titel: string; text: string; einblick?: { titel: string; ziel: string } }[] = [
 	{
 		titel: 'Mikrofluidik',
@@ -134,6 +154,29 @@ const arbeitsfelder: { titel: string; text: string; einblick?: { titel: string; 
 		</div>
 	</section>
 
+	<section id="ausstattung" class="abschnitt abschnitt--linie">
+		<div class="rahmen zweispaltig">
+			<h2>Ausstattung</h2>
+			<div>
+				<div class="prosa">
+					<p>
+						Uns stehen mehrere Forschungsmikroskope für unterschiedliche Aufgaben zur Verfügung.
+					</p>
+				</div>
+				<dl class="felder felder--einspaltig">
+					{
+						ausstattung.map((eintrag) => (
+							<div>
+								<dt>{eintrag.titel}</dt>
+								<dd>{eintrag.text}</dd>
+							</div>
+						))
+					}
+				</dl>
+			</div>
+		</div>
+	</section>
+
 	<section class="abschnitt abschnitt--linie">
 		<div class="rahmen zweispaltig">
 			<div class="mit-foto">
@@ -196,6 +239,11 @@ const arbeitsfelder: { titel: string; text: string; einblick?: { titel: string; 
 		gap: 0 clamp(2rem, 6vw, 5rem);
 		margin: clamp(2.5rem, 6vw, 4rem) 0 0;
 		border-top: 1.5px solid var(--tinte);
+	}
+
+	.felder--einspaltig {
+		grid-template-columns: 1fr;
+		margin-top: 2rem;
 	}
 
 	.felder div {
