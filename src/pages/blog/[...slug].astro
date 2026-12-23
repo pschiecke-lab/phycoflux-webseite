@@ -44,7 +44,7 @@ const { Content } = await render(beitrag);
 		</header>
 
 		<div class="rahmen">
-			<Titelbild titelfoto={titelfoto} titelbild={titelbild} titelbildAlt={titelbildAlt} sofort />
+			<Titelbild titelfoto={titelfoto} titelbild={titelbild} titelbildAlt={titelbildAlt} />
 		</div>
 
 		<div class="rahmen inhalt">
@@ -175,6 +175,7 @@ const { Content } = await render(beitrag);
 	.blaettern a {
 		display: grid;
 		gap: 0.3rem;
+		align-content: start;
 		text-decoration: none;
 	}
 

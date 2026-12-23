@@ -77,10 +77,10 @@ const arbeitsfelder = [
 			<div class="vorhaben">
 				<div>
 					<p class="etikett">Das Vorhaben</p>
-					<p class="vorhaben-titel">
+					<h2 class="vorhaben-titel">
 						<strong>Automatisierte Wachstumsanalyse auf Einzelzellebene</strong> in einer mikrofluidischen Kultivierungsplattform
 						für <em>Chlorella vulgaris</em> mit präziser Licht- und Pumpensteuerung.
-					</p>
+					</h2>
 				</div>
 				<div class="vorhaben-text">
 					<p>
@@ -138,8 +138,8 @@ const arbeitsfelder = [
 				<h2>Automatisierung <span class="leicht">im Labor</span></h2>
 			</div>
 			<p class="perspektive-text">
-				Über das aktuelle Vorhaben hinaus beschäftigen wir uns mit der Automatisierung von Laborabläufen. Ziel sind
-				Versuche, die von der Kultivierung bis zur Auswertung selbstständig und reproduzierbar ablaufen.
+				Über das aktuelle Vorhaben hinaus beschäftigen wir uns mit der Automatisierung von Arbeitsschritten im Labor. Ziel
+				sind Versuche, die von der Kultivierung bis zur Auswertung selbstständig und reproduzierbar ablaufen.
 			</p>
 		</div>
 	</section>
@@ -256,12 +256,13 @@ const arbeitsfelder = [
 		line-height: 1.2;
 		letter-spacing: -0.02em;
 		text-wrap: balance;
+		/* Überschrift, aber ohne die Silbentrennung, die Überschriften auf Telefonen sonst bekommen. */
+		hyphens: manual;
 	}
 
 	.vorhaben-titel strong {
 		display: block;
 		font-weight: 600;
-		text-wrap: balance;
 	}
 
 	.vorhaben-text {
@@ -306,8 +307,6 @@ const arbeitsfelder = [
 	}
 
 	.felder :global(.symbol) {
-		width: 4rem;
-		height: 4rem;
 		margin-bottom: 0.5rem;
 	}
 
@@ -395,13 +394,25 @@ const arbeitsfelder = [
 	}
 
 	/* ---------- Schmale Bildschirme ---------- */
-	@media (max-width: 80rem) {
+	@media (max-width: 83rem) {
 		.perspektive {
 			grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.1fr);
 		}
 
+		/* Wächst mit der Schrift mit, damit der Absatz bei fünf Zeilen bleibt. */
 		.perspektive-text {
-			max-width: 25rem;
+			max-width: max(25rem, 21.5em);
+		}
+	}
+
+	/* Knapp über dem einspaltigen Umbruch: Text schmaler und Zeichen weiter rechts, damit beide frei stehen. */
+	@media (max-width: 69rem) {
+		.perspektive-text {
+			max-width: 21rem;
+		}
+
+		.band-zeichen {
+			left: calc(100% - 11.5rem);
 		}
 	}
 
@@ -433,16 +444,18 @@ const arbeitsfelder = [
 		}
 	}
 
+	/* Hier liegt der Text über dem Zeichen oder dicht daneben. */
+	@media (max-width: 50rem) {
+		.band-zeichen {
+			left: calc(100% - 7rem);
+			opacity: 0.1;
+		}
+	}
+
 	@media (max-width: 40rem) {
 		.felder,
 		.schluss {
 			grid-template-columns: 1fr;
-		}
-
-		/* Hier liegt der Text über dem Zeichen. */
-		.band-zeichen {
-			left: calc(100% - 7rem);
-			opacity: 0.1;
 		}
 
 		.felder li + li {

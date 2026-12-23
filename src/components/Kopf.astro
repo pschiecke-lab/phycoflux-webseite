@@ -57,10 +57,18 @@ const aktuell = Astro.url.pathname;
 		position: sticky;
 		top: 0;
 		z-index: 50;
-		background: color-mix(in srgb, var(--bg) 86%, transparent);
-		backdrop-filter: blur(14px) saturate(1.4);
-		-webkit-backdrop-filter: blur(14px) saturate(1.4);
+		/* Fast deckend, damit der Inhalt beim Rollen nicht scharf durch die Kopfzeile scheint. */
+		background: color-mix(in srgb, var(--bg) 96%, transparent);
 		border-bottom: 1px solid var(--linie);
+	}
+
+	/* Weichzeichner nur in Safari (Schreibweise mit Präfix). Ohne Präfix bewusst nicht: Chrome zeichnet unter
+	   Windows sonst den Text der ganzen Seite ohne Subpixel-Glättung, die Schrift wirkt dann dünner. */
+	@supports (-webkit-backdrop-filter: blur(1px)) {
+		.kopf {
+			background: color-mix(in srgb, var(--bg) 86%, transparent);
+			-webkit-backdrop-filter: blur(14px) saturate(1.4);
+		}
 	}
 
 	.kopf-innen {
@@ -139,6 +147,15 @@ const aktuell = Astro.url.pathname;
 		transition:
 			transform 0.2s ease,
 			background-color 0.2s ease;
+	}
+
+	/* Kontrastdesigns ersetzen Hintergrundfarben – die Striche brauchen dort eine Systemfarbe. */
+	@media (forced-colors: active) {
+		.menue-strich,
+		.menue-strich::before,
+		.menue-strich::after {
+			background: ButtonText;
+		}
 	}
 
 	.menue-strich {

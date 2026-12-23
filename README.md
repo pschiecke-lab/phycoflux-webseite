@@ -17,7 +17,7 @@ npm run preview  # die gebaute Seite lokal ansehen
 | --- | --- |
 | `src/pages/` | Startseite, Vorhaben, Über uns, Kontakt, Impressum, Datenschutz |
 | `src/content/blog/` | Blogbeiträge, je Beitrag eine Datei |
-| `src/site.config.ts` | Name, Adresse, E-Mail, Navigation, Angaben fürs Impressum |
+| `src/site.config.ts` | Name, Ort, E-Mail, Telefon, Navigation, Angaben fürs Impressum (mit Anschriften) |
 | `src/data/fotos.ts` | Liste der Bildplätze (siehe `FOTOS.md`) |
 | `src/assets/fotos/` | Fotos – Dateiname = Name des Bildplatzes |
 | `src/assets/abbildungen/` | Bilder, Zeichnungen und Renderings für Blogbeiträge |
@@ -64,13 +64,11 @@ Wo noch kein Foto vorliegt, zeigt die lokale Vorschau (`npm run dev`) einen Plat
 
 ## Veröffentlichen
 
-Vorgesehen ist GitHub Pages. Der Ablauf liegt in `.github/workflows/deploy.yml`: Jeder Push auf den Zweig `main` baut und veröffentlicht die Seite.
+Die Seite liegt auf GitHub Pages und ist unter `phycoflux.com` erreichbar. Der Ablauf liegt in `.github/workflows/deploy.yml`: Jeder Push auf den Zweig `main` baut und veröffentlicht die Seite sofort.
 
-Einmalig im Repository einstellen: **Settings → Pages → Source: „GitHub Actions“**.
+Im Repository eingestellt sind **Settings → Pages → Source: „GitHub Actions“** und die Custom domain `phycoflux.com`. Unter einer `…github.io`-Adresse wäre die Seite für Suchmaschinen gesperrt (`noindex`).
 
-Solange die Seite unter `…github.io` läuft, ist sie für Suchmaschinen gesperrt (`noindex`). Sobald `phycoflux.com` als eigene Domain eingetragen ist (Settings → Pages → Custom domain, dazu die DNS-Einträge beim Domain-Anbieter), stimmen Adresse und Pfade automatisch und die Sperre entfällt.
-
-## Vor dem Livegang
+## Noch offen
 
 - Impressum und Datenschutzerklärung prüfen (lassen).
 - Texte gegenlesen.

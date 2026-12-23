@@ -83,6 +83,11 @@ const telefonLink = SEITE.telefon.replace(/[^+\d]/g, '');
 	}
 
 	@media (max-width: 54rem) {
+		/* Untereinander, damit jede Trennlinie über die ganze Breite läuft. */
+		.wege {
+			grid-template-columns: 1fr;
+		}
+
 		.weg,
 		.weg + .weg {
 			padding: 1.5rem 0 1.75rem;

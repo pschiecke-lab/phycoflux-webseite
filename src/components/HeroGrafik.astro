@@ -1,22 +1,24 @@
 ---
 // Schematische Darstellung der Plattform für den Seitenkopf:
 // Chip mit durchströmtem Kanal und Kammern, Licht von oben,
-// Vergrößerung mit erkannten Einzelzellen, Wachstumskurven.
+// Vergrößerung der markierten Kammer mit den erkannten Zellen, Wachstumskurven.
 const kammern = [
 	{ x: 160, zellen: [[152, 214, 5], [168, 228, 6], [156, 246, 4.5], [170, 254, 4]] },
 	{ x: 230, zellen: [[224, 212, 5.5], [238, 224, 4.5], [226, 238, 6], [240, 251, 5], [223, 257, 3.5]] },
 	{ x: 300, zellen: [[294, 216, 6], [308, 232, 5], [296, 250, 5.5]] },
-	{ x: 370, zellen: [[362, 212, 5], [378, 222, 6], [364, 236, 5], [380, 247, 4.5], [366, 257, 5.5]], gewaehlt: true },
+	// Die markierte Kammer zeigt dieselben vier Zellen wie die Vergrößerung darunter; dazu gehören vier Kurven.
+	{ x: 370, zellen: [[361, 216, 5.5], [379, 224, 4.5], [365, 246, 6.5], [382, 249, 3.5]], gewaehlt: true },
 	{ x: 440, zellen: [[434, 214, 4.5], [446, 230, 6], [436, 248, 5]] },
 ];
 ---
 
 <figure class="hero-grafik">
-	<svg viewBox="-46 0 692 510" role="img" aria-labelledby="hg-titel hg-beschreibung">
+	<svg viewBox="-46 0 692 496" role="img" aria-labelledby="hg-titel hg-beschreibung">
 		<title id="hg-titel">Schema der Kultivierungsplattform</title>
 		<desc id="hg-beschreibung">
 			Ein Mikrofluidik-Chip mit durchströmtem Kanal und Kammern, in denen Algenzellen wachsen. Licht fällt von oben auf
-			den Chip. Eine Vergrößerung zeigt vier erkannte Einzelzellen, daneben steigen Wachstumskurven an.
+			den Chip. Eine Vergrößerung der markierten Kammer zeigt die erkannten Zellen, jede umrandet und nummeriert, darunter
+			eine Mutterzelle mit vier Tochterzellen. Daneben steigen Wachstumskurven an.
 		</desc>
 		<defs>
 			<linearGradient id="hg-lichtkegel" x1="0" y1="0" x2="0" y2="1">
@@ -31,7 +33,7 @@ const kammern = [
 		<rect class="geraet" x="262" y="14" width="76" height="22" rx="7"></rect>
 		<circle cx="282" cy="25" r="3.4" style="fill: var(--chlorophyll)"></circle>
 		<circle cx="300" cy="25" r="3.4" style="fill: var(--stroemung)"></circle>
-		<circle cx="318" cy="25" r="3.4" style="fill: var(--nebel)"></circle>
+		<circle cx="318" cy="25" r="3.4" style="fill: var(--bg)"></circle>
 		<text class="schrift" x="350" y="29">Licht</text>
 
 		<!-- Chip -->
@@ -42,7 +44,7 @@ const kammern = [
 			<circle cx="58" cy="280" r="4"></circle>
 			<circle cx="542" cy="280" r="4"></circle>
 		</g>
-		<text class="schrift schrift--leise" x="74" y="284">Chip · PMMA</text>
+		<text class="schrift schrift--leise" x="74" y="290">Chip · PMMA</text>
 
 		<!-- Schläuche und Kanal -->
 		<path class="schlauch" d="M-46 176H78M522 176H646"></path>
@@ -84,8 +86,8 @@ const kammern = [
 			<circle class="ring" cx="478" cy="372" r="21"></circle>
 			<text class="schrift schrift--marke" x="500" y="357">02</text>
 
-			<circle class="mutterzelle" cx="432" cy="424" r="25"></circle>
 			<g class="waechst waechst--spaeter">
+				<circle class="mutterzelle" cx="432" cy="424" r="25"></circle>
 				<circle class="zelle zelle--gross" cx="422" cy="414" r="9.5"></circle>
 				<circle class="zelle zelle--gross" cx="442" cy="414" r="9.5"></circle>
 				<circle class="zelle zelle--gross" cx="422" cy="434" r="9.5"></circle>
@@ -102,14 +104,11 @@ const kammern = [
 			<text class="schrift schrift--marke" x="514" y="413">04</text>
 		</g>
 		<circle class="lupe-rand" cx="446" cy="394" r="92"></circle>
-		<g class="schild">
-			<rect class="geraet" x="386" y="476" width="120" height="22" rx="11"></rect>
-			<text class="schrift schrift--hell" x="446" y="491" text-anchor="middle">4 Zellen erkannt</text>
-		</g>
 
 		<!-- Wachstumskurven -->
 		<text class="schrift" x="56" y="344">Wachstum je Zelle</text>
 		<path class="achse" d="M56 356V470H284"></path>
+		<path class="kurve kurve--4" d="M56 467C150 467 215 463 276 450" pathLength="1"></path>
 		<path class="kurve kurve--3" d="M56 466C140 465 210 458 276 432" pathLength="1"></path>
 		<path class="kurve kurve--2" d="M56 465C130 462 190 450 276 404" pathLength="1"></path>
 		<path class="kurve kurve--1" d="M56 462C120 458 170 440 276 372" pathLength="1"></path>
@@ -156,17 +155,6 @@ const kammern = [
 	.schrift--marke {
 		font-size: 12.5px;
 		fill: var(--tinte);
-	}
-
-	.schrift--hell {
-		font-size: 10px;
-		letter-spacing: 0.03em;
-		fill: var(--bg);
-	}
-
-	.schild {
-		transform: scale(1.3);
-		transform-origin: 446px 487px;
 	}
 
 	.geraet {
@@ -310,8 +298,8 @@ const kammern = [
 	.kurve {
 		fill: none;
 		stroke-linecap: round;
-		stroke-dasharray: 1;
-		stroke-dashoffset: 1;
+		stroke-dasharray: 1 1.2;
+		stroke-dashoffset: 1.1;
 		/* Alle 10 Sekunden neu: zeichnen, stehen bleiben, wegwischen. */
 		animation: zeichnen 10s 0.3s infinite;
 	}
@@ -333,6 +321,13 @@ const kammern = [
 		stroke-width: 2;
 		opacity: 0.85;
 		animation-delay: 0.7s;
+	}
+
+	.kurve--4 {
+		stroke: var(--fluss);
+		stroke-width: 2;
+		opacity: 0.5;
+		animation-delay: 0.9s;
 	}
 
 	/* Der Endpunkt erscheint, wenn die oberste Kurve ihn erreicht, und verschwindet mit ihr. */
@@ -359,15 +354,6 @@ const kammern = [
 		.schrift--marke {
 			font-size: 14px;
 		}
-
-		.schrift--hell {
-			font-size: 10px;
-			letter-spacing: 0.03em;
-		}
-
-		.schild {
-			transform: scale(1.6);
-		}
 	}
 
 	@keyframes stroemen {
@@ -391,10 +377,11 @@ const kammern = [
 		}
 	}
 
-	/* Versatz 1 und -1 sind beide unsichtbar – der Neustart des Durchlaufs fällt deshalb nicht auf. */
+	/* Versatz 1.1 und -1.1 sind beide unsichtbar – der Neustart des Durchlaufs fällt deshalb nicht auf.
+	   Etwas mehr als 1, damit am Kurvenende kein Punkt stehen bleibt (runde Strichenden). */
 	@keyframes zeichnen {
 		0% {
-			stroke-dashoffset: 1;
+			stroke-dashoffset: 1.1;
 			animation-timing-function: ease-out;
 		}
 		24% {
@@ -405,7 +392,7 @@ const kammern = [
 			animation-timing-function: ease-in;
 		}
 		100% {
-			stroke-dashoffset: -1;
+			stroke-dashoffset: -1.1;
 		}
 	}
 

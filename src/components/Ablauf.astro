@@ -19,7 +19,7 @@ const schritte = [
 							<span class="licht-zeichen" aria-hidden="true" />
 							<p>
 								<strong>Licht</strong>
-								Wachstums- und Messlicht, flimmerfrei und getrennt schaltbar
+								Wachstums- und Messlicht, flimmerfrei und getrennt schaltbar.
 							</p>
 						</div>
 					)}
@@ -100,6 +100,13 @@ const schritte = [
 		color: var(--akzent);
 	}
 
+	/* Im dunklen Schema ist dieser Kasten hell, die Nummer braucht das dunklere Grün. */
+	@media (prefers-color-scheme: dark) {
+		.knoten--ergebnis .nummer {
+			color: #12784a;
+		}
+	}
+
 	h3 {
 		font-size: 1.2rem;
 		margin-bottom: 0.35rem;
@@ -116,11 +123,12 @@ const schritte = [
 		opacity: 0.82;
 	}
 
-	/* Das Licht sitzt über dem Chip. */
+	/* Das Licht sitzt über dem Chip. In schmalen Spalten bleibt der Kasten 12.5rem breit und steht mittig über,
+	   sonst würde er zu hoch und ragte in die Überschrift. */
 	.licht {
 		position: absolute;
-		left: 0;
-		right: 0;
+		left: min(0px, 50% - 6.25rem);
+		right: min(0px, 50% - 6.25rem);
 		bottom: calc(100% + 1.5rem);
 		display: flex;
 		gap: 0.7rem;

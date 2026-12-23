@@ -16,7 +16,7 @@ Diese Liste beschreibt, welche Fotos auf der Seite vorgesehen sind und was jewei
 - **Hintergrund ruhig:** weiße Wand, freie Tischfläche, dunkle Matte.
 - **Luft lassen:** Das Motiv in die Mitte, rundherum etwas Rand. Die Seite schneidet auf das Format zu.
 - **Gleicher Stil:** am selben Tag und beim selben Licht fotografieren, die beiden Portraits am selben Ort.
-- **Mikroskopbilder:** mit Maßstabsbalken; Objektiv und Kontrastverfahren notieren (kommt in die Bildunterschrift). Verlustfrei exportieren (PNG oder TIFF).
+- **Mikroskopbilder:** mit Maßstabsbalken; Objektiv und Kontrastverfahren notieren (kommt in die Bildunterschrift). Verlustfrei exportieren (PNG).
 - **Nur eigene Bilder.** Personen nur mit deren Einverständnis.
 
 ## Die sieben Bildplätze
@@ -25,7 +25,7 @@ Diese Liste beschreibt, welche Fotos auf der Seite vorgesehen sind und was jewei
 | --- | --- | --- | --- | --- |
 | `aufbau-gesamt` | Der Versuchsaufbau in Betrieb: Mikroskop mit eingesetztem Chip, Schläuche, Beleuchtung an | 16:9 | Das wichtigste Bild der Seite. Leicht schräg von vorn. Raum halb abgedunkelt, damit das Licht am Chip sichtbar ist. Sehr breit – oben und unten wird beschnitten. | Startseite |
 | `chip-nahaufnahme` | Der Chip allein: Kanäle sichtbar, Anschlüsse montiert | 3:2 | Auf dunkler Unterlage, Licht flach von der Seite oder von hinten, damit die Kanäle hervortreten. Makro-Modus. Fingerabdrücke und Staub vorher entfernen. | Vorhaben (Abschnitt „Stand“) |
-| `zellen-im-chip` | Einzelne *Chlorella*-Zellen im Chip, Hellfeld | 3:2 | Direkt aus der Mikroskopkamera, nicht vom Bildschirm abfotografiert. Ausschnitt mit gut getrennten Zellen. Maßstabsbalken. | Vorhaben |
+| `zellen-im-chip` | Einzelne *Chlorella*-Zellen im Chip, Hellfeld | 3:2 | Direkt aus der Mikroskopkamera, nicht vom Bildschirm abfotografiert. Ausschnitt mit gut getrennten Zellen. Maßstabsbalken. | Vorhaben (Abschnitt „Warum einzelne Zellen?“) |
 | `algenkulturen` | *Chlorella*-Kulturen in Flaschen unter Wachstumslicht | 3:2 | Flaschen in einer Reihe, sauber, Etiketten nach hinten. Licht von hinten oder von der Seite lässt das Grün leuchten. | Vorhaben (Abschnitt „Worum es geht“) – derzeit mit einem Foto der alten Seite belegt |
 | `portrait-philipp` | Portrait, Brustbild | 4:5 (hoch) | Hintergrund unscharf und ruhig. Licht vom Fenster, auf Augenhöhe. Beide Portraits am selben Ort, im selben Abstand. | Über uns |
 | `portrait-timo` | Portrait, Brustbild | 4:5 (hoch) | Wie oben. | Über uns |
@@ -38,7 +38,7 @@ Die fünf eigenen Fotos der bisherigen Seite liegen in `material/alte-seite/` (d
 | Vorhandenes Foto | Verwendung |
 | --- | --- |
 | `algenkulturen.jpg` | Als Ausschnitt auf dem Bildplatz `algenkulturen` eingesetzt. Ein neues Foto wäre ruhiger – ohne Wanne und Folie im Hintergrund. |
-| `lasermodul.jpg`, `objektive.jpg`, `axiovert-fluoreszenz.jpg`, `lsm5-pascal-und-axiovert.jpg` | Kein fester Platz auf der Seite. Eignen sich für Blogbeiträge. |
+| Vier weitere Fotos | Zeigen Geräte und werden nicht verwendet. |
 
 ## Bilder in Blogbeiträgen
 

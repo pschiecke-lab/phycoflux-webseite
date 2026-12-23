@@ -13,7 +13,5 @@ export function istAktiv(aktuell: string, ziel: string): boolean {
 }
 
 const datumLang = new Intl.DateTimeFormat('de-DE', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
-const monatJahr = new Intl.DateTimeFormat('de-DE', { month: 'long', year: 'numeric', timeZone: 'UTC' });
 
 export const formatDatum = (d: Date) => datumLang.format(d);
-export const formatMonat = (d: Date) => monatJahr.format(d);

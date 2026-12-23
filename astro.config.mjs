@@ -16,7 +16,7 @@ const base = unterpfad ? `/${unterpfad}` : '/';
 
 /**
  * Stellt in Markdown-Texten den Unterpfad vor Links, die mit "/" beginnen.
- * So funktionieren Links wie [Projekte](/projekte/) auch unter https://<konto>.github.io/<repository>/.
+ * So funktionieren Links wie [Vorhaben](/vorhaben/) auch unter https://<konto>.github.io/<repository>/.
  */
 function unterpfadFuerLinks() {
 	const vorsatz = base === '/' ? '' : base;

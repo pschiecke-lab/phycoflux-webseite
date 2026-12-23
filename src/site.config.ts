@@ -5,9 +5,7 @@ export const SEITE = {
 	name: 'Phycoflux',
 	untertitel: 'Einzelzellanalyse für Mikroalgen',
 	beschreibung:
-		'Phycoflux arbeitet an einem Forschungsvorhaben zur automatisierten Wachstumsanalyse von Mikroalgen auf Einzelzellebene – in einer mikrofluidischen Kultivierungsplattform mit präziser Licht- und Pumpensteuerung.',
-	vorhaben:
-		'Automatisierte Wachstumsanalyse auf Einzelzellebene in einer mikrofluidischen Kultivierungsplattform für Chlorella vulgaris mit präziser Licht- und Pumpensteuerung',
+		'Phycoflux arbeitet an einem Forschungsvorhaben zur automatisierten Wachstumsanalyse von Mikroalgen auf Einzelzellebene in einer mikrofluidischen Kultivierungsplattform mit präziser Licht- und Pumpensteuerung.',
 	domain: 'phycoflux.com',
 
 	email: 'info@phycoflux.com',

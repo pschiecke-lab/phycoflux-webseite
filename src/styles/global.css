@@ -229,6 +229,12 @@ hr {
 	mask: var(--sichel) center / contain no-repeat;
 }
 
+@media (forced-colors: active) {
+	.etikett::before {
+		background: CanvasText;
+	}
+}
+
 .vorspann {
 	font-size: clamp(1.15rem, 1.9vw, 1.4rem);
 	font-weight: 300;
@@ -244,12 +250,6 @@ hr {
 .klein {
 	font-size: 0.9rem;
 	color: var(--tinte-2);
-}
-
-.mono {
-	font-family: var(--schrift-mono);
-	font-size: 0.8rem;
-	letter-spacing: 0.02em;
 }
 
 .knopf {
@@ -473,8 +473,7 @@ hr {
 	margin-top: 2.2em;
 }
 
-.prosa > figure.foto + *,
-.prosa > .tabellenrahmen + * {
+.prosa > figure.foto + * {
 	margin-top: 2.2em;
 }
 
@@ -525,10 +524,6 @@ hr {
 	font-variant-numeric: tabular-nums;
 }
 
-.tabellenrahmen {
-	overflow-x: auto;
-}
-
 /* ---------- Hilfen ---------- */
 
 .nur-vorlesen {
@@ -557,6 +552,11 @@ hr {
 
 .sprunglink:focus {
 	top: 1rem;
+}
+
+/* Hält ein Wort mit Bindestrich in einer Zeile (z. B. „E-Mail“ in Überschriften). */
+.ungetrennt {
+	white-space: nowrap;
 }
 
 /* Schmale Bildschirme: lange Wörter trennen statt überlaufen. */

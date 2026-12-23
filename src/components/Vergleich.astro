@@ -100,9 +100,12 @@ const imKolben = Array.from({ length: 74 }, (_, i) => {
 		background: var(--flaeche);
 	}
 
+	/* Beide Tafeln teilen sich die Zeilen, damit die Diagramme auch bei umbrochenem Text auf einer Höhe stehen. */
 	.tafel {
-		display: flex;
-		flex-direction: column;
+		display: grid;
+		grid-template-rows: subgrid;
+		grid-row: span 4;
+		align-content: start;
 		padding: clamp(1.25rem, 2.6vw, 2rem);
 	}
 
@@ -236,11 +239,25 @@ const imKolben = Array.from({ length: 74 }, (_, i) => {
 		color: var(--tinte-2);
 	}
 
-	/* Schmale Bildschirme: Die Zeichnung wird klein, die Beschriftung bleibt lesbar. */
+	/* Die Zeichnung wird mit der Spalte kleiner, die Beschriftung soll lesbar bleiben:
+	   größere Schrift, wo zwei schmale Tafeln nebeneinanderstehen, und auf Telefonen. */
+	@media (min-width: 52.0625rem) and (max-width: 62rem) {
+		.schrift {
+			font-size: 16px;
+			letter-spacing: 0.02em;
+		}
+	}
+
 	@media (max-width: 40rem) {
 		.schrift {
-			font-size: 20px;
+			font-size: 16px;
 			letter-spacing: 0;
+		}
+	}
+
+	@media (max-width: 28rem) {
+		.schrift {
+			font-size: 20px;
 		}
 	}
 
